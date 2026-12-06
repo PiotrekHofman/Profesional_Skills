@@ -1,0 +1,1543 @@
+% !TeX program = xelatex
+% xelatex rysunki_naukowe_v7.tex  – slajdy z komentarzem i szkicami po części studenckiej
+% Aby utworzyć wyłącznie slajdy do projekcji, odkomentuj:
+% \def\WersjaStudencka{1}
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec,unicode-math,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6.5mm,text margin right=6.5mm}
+\setbeamertemplate{footline}{}
+\newif\ifklucz
+\ifdefined\WersjaStudencka\kluczfalse\else\klucztrue\fi
+\definecolor{ink}{HTML}{203544}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{blue}{HTML}{365896}
+\definecolor{pale}{HTML}{E8F2F1}
+\definecolor{rulegray}{HTML}{B5C4C8}
+\definecolor{orange}{HTML}{CB5008}
+\tikzset{every node/.style={font=\sffamily\fontsize{8.8}{10}\selectfont,text=ink,inner sep=.65pt},
+  smalltxt/.style={font=\sffamily\fontsize{7.5}{8.5}\selectfont},
+  big/.style={font=\sffamily\bfseries\fontsize{16}{18}\selectfont},
+  line/.style={draw=ink,line width=.65pt}, strong/.style={draw=teal,line width=1.05pt},
+  axis/.style={draw=ink,line width=.5pt,-{Stealth[length=2.5pt]}},
+  gridline/.style={draw=ink,line width=.4pt},
+  edge/.style={line,-{Stealth[length=4pt,width=3.3pt]}},
+  outline/.style={draw=orange,line width=1.1pt,line cap=round},
+  v/.style={draw=ink,circle,fill=white,inner sep=2pt,minimum size=4.8mm,line width=.6pt},
+  obj/.style={fill=white,inner sep=2pt},
+  focus/.style={v,fill=pale,draw=teal,line width=1.25pt},
+  box/.style={draw=ink,rounded corners=1.5pt,fill=pale,minimum height=5.5mm,inner xsep=2.5pt},
+  mini/.style={box,font=\sffamily\fontsize{4.7}{5.3}\selectfont,inner xsep=1pt},
+  decision/.style={draw=ink,diamond,aspect=2,fill=pale,inner sep=1.9pt},
+  tag/.style={fill=white,inner sep=.9pt,font=\sffamily\fontsize{8}{9}\selectfont}}
+
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setlength{\parindent}{0pt}
+\raggedright
+\newcommand{\head}[3]{\vspace*{1.7mm}{\color{teal}\fontsize{9}{11}\selectfont\bfseries #1\hfill #2\par}\vspace{1.2mm}%
+{\fontsize{19}{21}\selectfont\bfseries #3\par}\vspace{1.9mm}}
+\newcommand{\ctx}[1]{{\fontsize{11.3}{13.5}\selectfont #1\par}}
+\newcommand{\ask}[1]{{\color{teal}\fontsize{13.1}{15.2}\selectfont\bfseries #1\par}\vspace{2.8mm}}
+\newcommand{\exhibit}[4]{\begin{minipage}[c]{#1}\centering
+\resizebox{#2}{!}{\begin{tikzpicture}
+\path[use as bounding box] (0,-.36) rectangle (5.12,2.60);
+#4
+\end{tikzpicture}}\par\vspace{.5mm}{\fontsize{10.2}{11}\selectfont #3\par}\end{minipage}}
+\newcommand{\widepic}[1]{\begin{center}\begin{tikzpicture}[scale=1.16,transform shape,every node/.append style={font=\sffamily\fontsize{10.5}{12}\selectfont}]
+#1\end{tikzpicture}\end{center}}
+\newcommand{\nline}[2]{{\color{teal}\bfseries #1}\quad #2\par\vspace{2.4mm}}
+\begin{document}
+\begin{frame}[plain]
+\vfill
+{\color{teal}\bfseries Warsztat pisania naukowego\hfill v7\par}
+\vspace{3mm}
+{\fontsize{25}{28}\selectfont\bfseries Jak zaprojektować rysunek\\ do artykułu?\par}
+\vspace{5mm}
+\begin{tabular}{@{}ll}
+01–07 & Sformułujcie zasadę na podstawie przykładu.\\
+08–15 & Wybierzcie ilustrację do celu autora.\\
+16–22 & Oceńcie, które informacje pokazać razem.\\
+23–30 & Naszkicujcie na tablicy ilustrację do twierdzenia lub przykładu.
+\end{tabular}
+\vfill
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{01}{Dwa zbiory o różnej liczebności}
+\ctx{W zbiorze A sprawdzono 10 przypadków, w zbiorze B sprawdzono 100.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Liczba błędów}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.550,0.500) -- (1.550,0.435);
+\node[below,smalltxt] at (1.550,0.410) {A};
+\draw[gridline] (3.550,0.500) -- (3.550,0.435);
+\node[below,smalltxt] at (3.550,0.410) {B};
+\draw[gridline] (0.590,0.500) -- (0.650,0.500);
+\node[left,smalltxt] at (0.550,0.500) {0};
+\draw[gridline] (0.590,1.100) -- (0.650,1.100);
+\node[left,smalltxt] at (0.550,1.100) {10};
+\draw[gridline] (0.590,1.700) -- (0.650,1.700);
+\node[left,smalltxt] at (0.550,1.700) {20};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {liczba błędów};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {};
+\path[fill=teal] (1.210,0.510) rectangle (1.890,0.980);
+\node[above,smalltxt] at (1.550,1.000) {8};
+\path[fill=blue] (3.210,0.510) rectangle (3.890,1.700);
+\node[above,smalltxt] at (3.550,1.720) {20};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Błędy / wszystkie przypadki}{%
+\node[big] at (1.420,1.620) {$8/10$};
+\node[big] at (3.750,1.620) {$20/100$};
+\node[] at (1.420,0.970) {zbiór A};
+\node[] at (3.750,0.970) {zbiór B};
+\node[smalltxt] at (2.600,0.470) {błędy / wszystkie przypadki};
+}\par\vfill
+\ask{W którym zbiorze większy odsetek przypadków sklasyfikowano błędnie? Sformułujcie zasadę porównywania grup o różnej liczebności.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{02}{Co dzieje się między pomiarami?}
+\ctx{Każdą metodę zmierzono tylko dla 4 i 8 tysięcy elementów.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Punkty pomiarowe}{%
+\draw[axis] (0.650,0.560) -- (4.750,0.560);
+\draw[axis] (0.650,0.560) -- (0.650,2.100);
+\draw[gridline] (1.150,0.560) -- (1.150,0.495);
+\node[below,smalltxt] at (1.150,0.470) {4};
+\draw[gridline] (4.000,0.560) -- (4.000,0.495);
+\node[below,smalltxt] at (4.000,0.470) {8};
+\draw[gridline] (0.590,0.800) -- (0.650,0.800);
+\node[left,smalltxt] at (0.550,0.800) {80};
+\draw[gridline] (0.590,1.280) -- (0.650,1.280);
+\node[left,smalltxt] at (0.550,1.280) {100};
+\draw[gridline] (0.590,1.760) -- (0.650,1.760);
+\node[left,smalltxt] at (0.550,1.760) {120};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {czas [ms]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$n$ [tys.]};
+\fill[teal] (1.150,0.800) circle (1.65pt);
+\fill[teal] (4.000,1.760) circle (1.65pt);
+\node[teal] at (4.190,1.760) {A};
+\fill[blue] (1.150,1.520) circle (1.65pt);
+\fill[blue] (4.000,1.280) circle (1.65pt);
+\node[blue] at (4.190,1.280) {B};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Punkty i interpolacja liniowa}{%
+\draw[axis] (0.650,0.560) -- (4.750,0.560);
+\draw[axis] (0.650,0.560) -- (0.650,2.100);
+\draw[gridline] (1.150,0.560) -- (1.150,0.495);
+\node[below,smalltxt] at (1.150,0.470) {4};
+\draw[gridline] (4.000,0.560) -- (4.000,0.495);
+\node[below,smalltxt] at (4.000,0.470) {8};
+\draw[gridline] (0.590,0.800) -- (0.650,0.800);
+\node[left,smalltxt] at (0.550,0.800) {80};
+\draw[gridline] (0.590,1.280) -- (0.650,1.280);
+\node[left,smalltxt] at (0.550,1.280) {100};
+\draw[gridline] (0.590,1.760) -- (0.650,1.760);
+\node[left,smalltxt] at (0.550,1.760) {120};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {czas [ms]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$n$ [tys.]};
+\draw[teal,dashed,thick] (1.150,0.800) -- (4.000,1.760);
+\fill[teal] (1.150,0.800) circle (1.65pt);
+\fill[teal] (4.000,1.760) circle (1.65pt);
+\node[teal] at (4.190,1.760) {A};
+\draw[blue,dashed,thick] (1.150,1.520) -- (4.000,1.280);
+\fill[blue] (1.150,1.520) circle (1.65pt);
+\fill[blue] (4.000,1.280) circle (1.65pt);
+\node[blue] at (4.190,1.280) {B};
+\node[smalltxt] at (2.940,2.100) {interpolacja liniowa};
+}\par\vfill
+\ask{Czy można odczytać wynik pomiaru dla 6 tysięcy elementów? Jak na wykresie odróżniać obserwacje od przewidywań?}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{03}{Brakujący punkt}
+\ctx{Rysujemy wykres funkcji $f(x)=(x^2-1)/(x-1)$ na jej naturalnej dziedzinie.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Wariant A}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (2.560,0.500) -- (2.560,0.435);
+\node[below,smalltxt] at (2.560,0.410) {1};
+\draw[gridline] (0.590,0.990) -- (0.650,0.990);
+\node[left,smalltxt] at (0.550,0.990) {1};
+\draw[gridline] (0.590,1.480) -- (0.650,1.480);
+\node[left,smalltxt] at (0.550,1.480) {2};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {$f(x)$};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$x$};
+\draw[strong] (0.650,0.990) -- (4.470,1.970);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Wariant B}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (2.560,0.500) -- (2.560,0.435);
+\node[below,smalltxt] at (2.560,0.410) {1};
+\draw[gridline] (0.590,0.990) -- (0.650,0.990);
+\node[left,smalltxt] at (0.550,0.990) {1};
+\draw[gridline] (0.590,1.480) -- (0.650,1.480);
+\node[left,smalltxt] at (0.550,1.480) {2};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {$f(x)$};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$x$};
+\draw[strong] (0.650,0.990) -- (4.470,1.970);
+\draw[teal,fill=white,line width=.85pt] (2.560,1.480) circle (2.8pt);
+}\par\vfill
+\ask{Który rysunek pozwala poprawnie odpowiedzieć, czy istnieje $f(1)$? Sformułujcie zasadę zaznaczania wyjątków.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{04}{Środkowa w trójkącie}
+\ctx{Jedynym założeniem jest to, że $M$ jest środkiem boku $AB$.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Wariant A}{%
+\draw[line] (0.440,0.500) -- (4.720,0.500) -- (2.580,2.140) -- (0.440,0.500);
+\draw[strong] (2.580,2.140) -- (2.580,0.500);
+\node[below] at (0.440,0.500) {$A$};
+\node[below] at (4.720,0.500) {$B$};
+\node[below] at (2.580,0.500) {$M$};
+\node[above] at (2.580,2.140) {$C$};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Wariant B}{%
+\draw[line] (0.440,0.500) -- (4.720,0.500) -- (1.450,2.140) -- (0.440,0.500);
+\draw[strong] (1.450,2.140) -- (2.580,0.500);
+\node[below] at (0.440,0.500) {$A$};
+\node[below] at (4.720,0.500) {$B$};
+\node[below] at (2.580,0.500) {$M$};
+\node[above] at (1.450,2.140) {$C$};
+\draw[line] (1.455,0.400) -- (1.565,0.600);
+\draw[line] (3.595,0.400) -- (3.705,0.600);
+}\par\vfill
+\ask{Jakie dodatkowe założenie podsuwa rysunek A? Sformułujcie zasadę dobierania przykładu do ogólnego twierdzenia.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{05}{Dwie grupy po wydruku w szarości}
+\ctx{Oba wykresy pokazują te same punkty zbioru uczącego i testowego.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Rozróżnienie samą barwą}{%
+\draw[axis] (0.640,0.400) -- (4.560,0.400);
+\draw[axis] (0.640,0.400) -- (0.640,1.940);
+\node[below,smalltxt] at (4.560,0.320) {$x$};
+\node[left,smalltxt] at (0.570,1.900) {$y$};
+\fill[black!62] (1.581,0.954) circle (2.1pt);
+\fill[black!62] (2.286,1.667) circle (2.1pt);
+\fill[black!62] (3.188,1.232) circle (2.1pt);
+\fill[black!62] (1.030,2.240) circle (2.1pt);
+\node[right,smalltxt] at (1.180,2.240) {uczenie};
+\fill[black!62] (1.816,1.350) circle (2.1pt);
+\fill[black!62] (2.914,1.113) circle (2.1pt);
+\fill[black!62] (3.619,1.667) circle (2.1pt);
+\fill[black!62] (3.090,2.240) circle (2.1pt);
+\node[right,smalltxt] at (3.240,2.240) {test};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Rozróżnienie także kształtem}{%
+\draw[axis] (0.640,0.400) -- (4.560,0.400);
+\draw[axis] (0.640,0.400) -- (0.640,1.940);
+\node[below,smalltxt] at (4.560,0.320) {$x$};
+\node[left,smalltxt] at (0.570,1.900) {$y$};
+\fill[black!62] (1.581,0.954) circle (2.1pt);
+\fill[black!62] (2.286,1.667) circle (2.1pt);
+\fill[black!62] (3.188,1.232) circle (2.1pt);
+\fill[black!62] (1.030,2.240) circle (2.1pt);
+\node[right,smalltxt] at (1.180,2.240) {uczenie};
+\path[draw=black!62,fill=white] (1.756,1.290) rectangle (1.876,1.410);
+\path[draw=black!62,fill=white] (2.854,1.053) rectangle (2.974,1.173);
+\path[draw=black!62,fill=white] (3.559,1.607) rectangle (3.679,1.727);
+\path[draw=black!62,fill=white] (3.030,2.180) rectangle (3.150,2.300);
+\node[right,smalltxt] at (3.240,2.240) {test};
+}\par\vfill
+\ask{Na którym wydruku wciąż potraficie wskazać wszystkie punkty testowe? Jaką zasadę kodowania grup z tego wyprowadzicie?}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{06}{Ten sam odcień na dwóch mapach}
+\ctx{Każda para przedstawia te same cztery komórki przed zmianą i po niej.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Osobna skala dla każdej chwili}{%
+\node[] at (1.370,2.100) {$t=0$};
+\path[fill=teal!0,draw=white] (0.840,1.230) rectangle (1.370,1.760);
+\path[fill=teal!47,draw=white] (1.370,1.230) rectangle (1.900,1.760);
+\path[fill=teal!95,draw=white] (0.840,0.700) rectangle (1.370,1.230);
+\path[fill=teal!47,draw=white] (1.370,0.700) rectangle (1.900,1.230);
+\path[fill=teal!0] (0.840,0.490) rectangle (0.906,0.590);
+\path[fill=teal!6] (0.906,0.490) rectangle (0.972,0.590);
+\path[fill=teal!12] (0.972,0.490) rectangle (1.039,0.590);
+\path[fill=teal!19] (1.039,0.490) rectangle (1.105,0.590);
+\path[fill=teal!25] (1.105,0.490) rectangle (1.171,0.590);
+\path[fill=teal!31] (1.171,0.490) rectangle (1.238,0.590);
+\path[fill=teal!38] (1.238,0.490) rectangle (1.304,0.590);
+\path[fill=teal!44] (1.304,0.490) rectangle (1.370,0.590);
+\path[fill=teal!50] (1.370,0.490) rectangle (1.436,0.590);
+\path[fill=teal!57] (1.436,0.490) rectangle (1.502,0.590);
+\path[fill=teal!63] (1.502,0.490) rectangle (1.569,0.590);
+\path[fill=teal!69] (1.569,0.490) rectangle (1.635,0.590);
+\path[fill=teal!76] (1.635,0.490) rectangle (1.701,0.590);
+\path[fill=teal!82] (1.701,0.490) rectangle (1.768,0.590);
+\path[fill=teal!88] (1.768,0.490) rectangle (1.834,0.590);
+\path[fill=teal!95] (1.834,0.490) rectangle (1.900,0.590);
+\node[below,smalltxt] at (0.840,0.400) {0};
+\node[below,smalltxt] at (1.900,0.400) {4};
+\node[] at (3.800,2.100) {$t=1$};
+\path[fill=teal!0,draw=white] (3.270,1.230) rectangle (3.800,1.760);
+\path[fill=teal!47,draw=white] (3.800,1.230) rectangle (4.330,1.760);
+\path[fill=teal!95,draw=white] (3.270,0.700) rectangle (3.800,1.230);
+\path[fill=teal!47,draw=white] (3.800,0.700) rectangle (4.330,1.230);
+\path[fill=teal!0] (3.270,0.490) rectangle (3.336,0.590);
+\path[fill=teal!6] (3.336,0.490) rectangle (3.402,0.590);
+\path[fill=teal!12] (3.402,0.490) rectangle (3.469,0.590);
+\path[fill=teal!19] (3.469,0.490) rectangle (3.535,0.590);
+\path[fill=teal!25] (3.535,0.490) rectangle (3.601,0.590);
+\path[fill=teal!31] (3.601,0.490) rectangle (3.667,0.590);
+\path[fill=teal!38] (3.667,0.490) rectangle (3.734,0.590);
+\path[fill=teal!44] (3.734,0.490) rectangle (3.800,0.590);
+\path[fill=teal!50] (3.800,0.490) rectangle (3.866,0.590);
+\path[fill=teal!57] (3.866,0.490) rectangle (3.933,0.590);
+\path[fill=teal!63] (3.933,0.490) rectangle (3.999,0.590);
+\path[fill=teal!69] (3.999,0.490) rectangle (4.065,0.590);
+\path[fill=teal!76] (4.065,0.490) rectangle (4.131,0.590);
+\path[fill=teal!82] (4.131,0.490) rectangle (4.197,0.590);
+\path[fill=teal!88] (4.197,0.490) rectangle (4.264,0.590);
+\path[fill=teal!95] (4.264,0.490) rectangle (4.330,0.590);
+\node[below,smalltxt] at (3.270,0.400) {0};
+\node[below,smalltxt] at (4.330,0.400) {8};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Wspólna skala}{%
+\node[] at (1.370,2.100) {$t=0$};
+\path[fill=teal!0,draw=white] (0.840,1.230) rectangle (1.370,1.760);
+\path[fill=teal!23,draw=white] (1.370,1.230) rectangle (1.900,1.760);
+\path[fill=teal!47,draw=white] (0.840,0.700) rectangle (1.370,1.230);
+\path[fill=teal!23,draw=white] (1.370,0.700) rectangle (1.900,1.230);
+\path[fill=teal!0] (0.840,0.490) rectangle (0.906,0.590);
+\path[fill=teal!6] (0.906,0.490) rectangle (0.972,0.590);
+\path[fill=teal!12] (0.972,0.490) rectangle (1.039,0.590);
+\path[fill=teal!19] (1.039,0.490) rectangle (1.105,0.590);
+\path[fill=teal!25] (1.105,0.490) rectangle (1.171,0.590);
+\path[fill=teal!31] (1.171,0.490) rectangle (1.238,0.590);
+\path[fill=teal!38] (1.238,0.490) rectangle (1.304,0.590);
+\path[fill=teal!44] (1.304,0.490) rectangle (1.370,0.590);
+\path[fill=teal!50] (1.370,0.490) rectangle (1.436,0.590);
+\path[fill=teal!57] (1.436,0.490) rectangle (1.502,0.590);
+\path[fill=teal!63] (1.502,0.490) rectangle (1.569,0.590);
+\path[fill=teal!69] (1.569,0.490) rectangle (1.635,0.590);
+\path[fill=teal!76] (1.635,0.490) rectangle (1.701,0.590);
+\path[fill=teal!82] (1.701,0.490) rectangle (1.768,0.590);
+\path[fill=teal!88] (1.768,0.490) rectangle (1.834,0.590);
+\path[fill=teal!95] (1.834,0.490) rectangle (1.900,0.590);
+\node[below,smalltxt] at (0.840,0.400) {0};
+\node[below,smalltxt] at (1.900,0.400) {8};
+\node[] at (3.800,2.100) {$t=1$};
+\path[fill=teal!0,draw=white] (3.270,1.230) rectangle (3.800,1.760);
+\path[fill=teal!47,draw=white] (3.800,1.230) rectangle (4.330,1.760);
+\path[fill=teal!95,draw=white] (3.270,0.700) rectangle (3.800,1.230);
+\path[fill=teal!47,draw=white] (3.800,0.700) rectangle (4.330,1.230);
+\path[fill=teal!0] (3.270,0.490) rectangle (3.336,0.590);
+\path[fill=teal!6] (3.336,0.490) rectangle (3.402,0.590);
+\path[fill=teal!12] (3.402,0.490) rectangle (3.469,0.590);
+\path[fill=teal!19] (3.469,0.490) rectangle (3.535,0.590);
+\path[fill=teal!25] (3.535,0.490) rectangle (3.601,0.590);
+\path[fill=teal!31] (3.601,0.490) rectangle (3.667,0.590);
+\path[fill=teal!38] (3.667,0.490) rectangle (3.734,0.590);
+\path[fill=teal!44] (3.734,0.490) rectangle (3.800,0.590);
+\path[fill=teal!50] (3.800,0.490) rectangle (3.866,0.590);
+\path[fill=teal!57] (3.866,0.490) rectangle (3.933,0.590);
+\path[fill=teal!63] (3.933,0.490) rectangle (3.999,0.590);
+\path[fill=teal!69] (3.999,0.490) rectangle (4.065,0.590);
+\path[fill=teal!76] (4.065,0.490) rectangle (4.131,0.590);
+\path[fill=teal!82] (4.131,0.490) rectangle (4.197,0.590);
+\path[fill=teal!88] (4.197,0.490) rectangle (4.264,0.590);
+\path[fill=teal!95] (4.264,0.490) rectangle (4.330,0.590);
+\node[below,smalltxt] at (3.270,0.400) {0};
+\node[below,smalltxt] at (4.330,0.400) {8};
+}\par\vfill
+\ask{Czy najciemniejsza komórka zachowała wartość? Podajcie zasadę doboru skali, gdy kolor ma służyć porównaniu między mapami.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{07}{Dwie metody z tą samą średnią}
+\ctx{Każdą metodę uruchomiono pięć razy. Czas graniczny wynosi 12 ms.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Średnia}{%
+\draw[axis] (0.690,0.460) -- (4.620,0.460);
+\node[anchor=south east,smalltxt] at (4.640,-0.230) {czas [ms]};
+\node[below,smalltxt] at (1.107,0.400) {6};
+\draw[gridline] (1.107,0.410) -- (1.107,0.470);
+\node[below,smalltxt] at (1.941,0.400) {8};
+\draw[gridline] (1.941,0.410) -- (1.941,0.470);
+\node[below,smalltxt] at (2.775,0.400) {10};
+\draw[gridline] (2.775,0.410) -- (2.775,0.470);
+\node[below,smalltxt] at (3.609,0.400) {12};
+\draw[gridline] (3.609,0.410) -- (3.609,0.470);
+\node[below,smalltxt] at (4.443,0.400) {14};
+\draw[gridline] (4.443,0.410) -- (4.443,0.470);
+\node[] at (0.380,1.000) {A};
+\fill[teal] (2.775,1.000) circle (2.4pt);
+\node[] at (0.380,1.820) {B};
+\fill[teal] (2.775,1.820) circle (2.4pt);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Pojedyncze uruchomienia}{%
+\draw[axis] (0.690,0.460) -- (4.620,0.460);
+\node[anchor=south east,smalltxt] at (4.640,-0.230) {czas [ms]};
+\node[below,smalltxt] at (1.107,0.400) {6};
+\draw[gridline] (1.107,0.410) -- (1.107,0.470);
+\node[below,smalltxt] at (1.941,0.400) {8};
+\draw[gridline] (1.941,0.410) -- (1.941,0.470);
+\node[below,smalltxt] at (2.775,0.400) {10};
+\draw[gridline] (2.775,0.410) -- (2.775,0.470);
+\node[below,smalltxt] at (3.609,0.400) {12};
+\draw[gridline] (3.609,0.410) -- (3.609,0.470);
+\node[below,smalltxt] at (4.443,0.400) {14};
+\draw[gridline] (4.443,0.410) -- (4.443,0.470);
+\node[] at (0.380,1.000) {A};
+\fill[teal] (2.358,1.000) circle (1.8pt);
+\fill[teal] (2.775,0.840) circle (1.8pt);
+\fill[teal] (2.775,1.000) circle (1.8pt);
+\fill[teal] (2.775,1.160) circle (1.8pt);
+\fill[teal] (3.192,1.000) circle (1.8pt);
+\node[] at (0.380,1.820) {B};
+\fill[teal] (1.107,1.820) circle (1.8pt);
+\fill[teal] (1.941,1.820) circle (1.8pt);
+\fill[teal] (2.775,1.820) circle (1.8pt);
+\fill[teal] (3.609,1.820) circle (1.8pt);
+\fill[teal] (4.443,1.820) circle (1.8pt);
+}\par\vfill
+\ask{Czy obie metody zawsze zmieściły się w limicie? Kiedy podanie samej średniej ukrywa informację potrzebną do wniosku?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{08}{Oszczędność czasu a przyspieszenie}
+\ctx{Dla małego wejścia czas skrócono z 8 do 4 ms, a dla dużego z 12 do 8 ms.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Różnica czasów}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.550,0.500) -- (1.550,0.435);
+\node[below,smalltxt] at (1.550,0.410) {małe};
+\draw[gridline] (3.550,0.500) -- (3.550,0.435);
+\node[below,smalltxt] at (3.550,0.410) {duże};
+\draw[gridline] (0.590,0.500) -- (0.650,0.500);
+\node[left,smalltxt] at (0.550,0.500) {0};
+\draw[gridline] (0.590,1.250) -- (0.650,1.250);
+\node[left,smalltxt] at (0.550,1.250) {3};
+\draw[gridline] (0.590,2.000) -- (0.650,2.000);
+\node[left,smalltxt] at (0.550,2.000) {6};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {$t_A-t_B$ [ms]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {};
+\path[fill=teal] (1.210,0.510) rectangle (1.890,1.500);
+\node[above,smalltxt] at (1.550,1.520) {4};
+\path[fill=blue] (3.210,0.510) rectangle (3.890,1.500);
+\node[above,smalltxt] at (3.550,1.520) {4};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Iloraz czasów}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.550,0.500) -- (1.550,0.435);
+\node[below,smalltxt] at (1.550,0.410) {małe};
+\draw[gridline] (3.550,0.500) -- (3.550,0.435);
+\node[below,smalltxt] at (3.550,0.410) {duże};
+\draw[gridline] (0.590,0.500) -- (0.650,0.500);
+\node[left,smalltxt] at (0.550,0.500) {0};
+\draw[gridline] (0.590,1.100) -- (0.650,1.100);
+\node[left,smalltxt] at (0.550,1.100) {1};
+\draw[gridline] (0.590,1.700) -- (0.650,1.700);
+\node[left,smalltxt] at (0.550,1.700) {2};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {$t_A/t_B$ [krotność]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {};
+\path[fill=teal] (1.210,0.510) rectangle (1.890,1.700);
+\node[above,smalltxt] at (1.550,1.720) {2};
+\path[fill=blue] (3.210,0.510) rectangle (3.890,1.400);
+\node[above,smalltxt] at (3.550,1.420) {1,5};
+}\par\vfill
+\ask{Który wykres wybierzecie do zdania „odzyskujemy tyle samo milisekund”, a który do zdania „małe wejście uzyskuje większe przyspieszenie”?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{09}{Jeden graf, dwa argumenty}
+\ctx{W grafie $K_{2,3}$ każdy z wierzchołków $u,v$ sąsiaduje z każdym z $a,b,c$.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Układ A}{%
+\node[v] (u) at (0.750,1.830) {$u$};
+\node[v] (v) at (0.750,0.490) {$v$};
+\node[v] (a) at (4.340,2.160) {$a$};
+\node[v] (b) at (4.340,1.150) {$b$};
+\node[v] (c) at (4.340,0.140) {$c$};
+\draw[line] (u) -- (a);
+\draw[line] (u) -- (b);
+\draw[line] (u) -- (c);
+\draw[line] (v) -- (a);
+\draw[line] (v) -- (b);
+\draw[line] (v) -- (c);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Układ B}{%
+\node[v] (u) at (0.530,1.200) {$u$};
+\node[v] (v) at (4.570,1.200) {$v$};
+\node[v] (a) at (2.550,2.230) {$a$};
+\node[v] (b) at (2.550,1.200) {$b$};
+\node[v] (c) at (2.550,0.170) {$c$};
+\draw[line] (u) -- (a);
+\draw[line] (u) -- (b);
+\draw[line] (u) -- (c);
+\draw[line] (v) -- (a);
+\draw[line] (v) -- (b);
+\draw[line] (v) -- (c);
+}\par\vfill
+\ask{Który układ wybierzecie, żeby pokazać dwie klasy wierzchołków, a który, żeby prześledzić trzy wewnętrznie rozłączne drogi z $u$ do $v$?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{10}{Graf czy macierz?}
+\ctx{W macierzy wiersz wskazuje źródło łuku, kolumna jego cel, a 1 oznacza istnienie łuku.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Graf skierowany}{%
+\node[v] (p1) at (0.900,1.940) {1};
+\node[v] (p2) at (4.090,1.940) {2};
+\node[v] (p3) at (4.090,0.520) {3};
+\node[v] (p4) at (0.900,0.520) {4};
+\draw[edge] (p1) -- (p2);
+\draw[edge] (p1) -- (p4);
+\draw[edge] (p2) -- (p3);
+\draw[edge] (p3) -- (p1);
+\draw[edge] (p3) -- (p4);
+\draw[edge] (p4) -- (p2);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Macierz sąsiedztwa}{%
+\node[teal] at (1.890,2.130) {1};
+\node[teal] at (1.340,1.720) {1};
+\node[] at (1.890,1.720) {0};
+\node[] at (2.440,1.720) {1};
+\node[] at (2.990,1.720) {0};
+\node[] at (3.540,1.720) {1};
+\node[teal] at (2.440,2.130) {2};
+\node[teal] at (1.340,1.310) {2};
+\node[] at (1.890,1.310) {0};
+\node[] at (2.440,1.310) {0};
+\node[] at (2.990,1.310) {1};
+\node[] at (3.540,1.310) {0};
+\node[teal] at (2.990,2.130) {3};
+\node[teal] at (1.340,0.900) {3};
+\node[] at (1.890,0.900) {1};
+\node[] at (2.440,0.900) {0};
+\node[] at (2.990,0.900) {0};
+\node[] at (3.540,0.900) {1};
+\node[teal] at (3.540,2.130) {4};
+\node[teal] at (1.340,0.490) {4};
+\node[] at (1.890,0.490) {0};
+\node[] at (2.440,0.490) {1};
+\node[] at (2.990,0.490) {0};
+\node[] at (3.540,0.490) {0};
+\node[smalltxt] at (2.670,0.110) {wiersz = źródło};
+}\par\vfill
+\ask{Który zapis ułatwia znalezienie cyklu długości trzy, a który sprawdzenie, czy istnieje łuk z 4 do 1? Uzasadnijcie wybór na przykładzie.}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{11}{Wzrost o tyle samo czy tyle samo razy?}
+\ctx{Dla kolejnych wartości parametru zmierzono czasy 1, 2, 4 i 8 ms.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Skala liniowa}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.000,0.500) -- (1.000,0.435);
+\node[below,smalltxt] at (1.000,0.410) {1};
+\draw[gridline] (2.120,0.500) -- (2.120,0.435);
+\node[below,smalltxt] at (2.120,0.410) {2};
+\draw[gridline] (3.240,0.500) -- (3.240,0.435);
+\node[below,smalltxt] at (3.240,0.410) {3};
+\draw[gridline] (4.360,0.500) -- (4.360,0.435);
+\node[below,smalltxt] at (4.360,0.410) {4};
+\draw[gridline] (0.590,0.500) -- (0.650,0.500);
+\node[left,smalltxt] at (0.550,0.500) {0};
+\draw[gridline] (0.590,1.220) -- (0.650,1.220);
+\node[left,smalltxt] at (0.550,1.220) {4};
+\draw[gridline] (0.590,1.940) -- (0.650,1.940);
+\node[left,smalltxt] at (0.550,1.940) {8};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {czas [ms]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$n$};
+\draw[strong] (1.000,0.680) -- (2.120,0.860) -- (3.240,1.220) -- (4.360,1.940);
+\fill[ink] (1.000,0.680) circle (1.65pt);
+\fill[ink] (2.120,0.860) circle (1.65pt);
+\fill[ink] (3.240,1.220) circle (1.65pt);
+\fill[ink] (4.360,1.940) circle (1.65pt);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Skala logarytmiczna}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.000,0.500) -- (1.000,0.435);
+\node[below,smalltxt] at (1.000,0.410) {1};
+\draw[gridline] (2.120,0.500) -- (2.120,0.435);
+\node[below,smalltxt] at (2.120,0.410) {2};
+\draw[gridline] (3.240,0.500) -- (3.240,0.435);
+\node[below,smalltxt] at (3.240,0.410) {3};
+\draw[gridline] (4.360,0.500) -- (4.360,0.435);
+\node[below,smalltxt] at (4.360,0.410) {4};
+\draw[gridline] (0.590,0.640) -- (0.650,0.640);
+\node[left,smalltxt] at (0.550,0.640) {1};
+\draw[gridline] (0.590,1.080) -- (0.650,1.080);
+\node[left,smalltxt] at (0.550,1.080) {2};
+\draw[gridline] (0.590,1.520) -- (0.650,1.520);
+\node[left,smalltxt] at (0.550,1.520) {4};
+\draw[gridline] (0.590,1.960) -- (0.650,1.960);
+\node[left,smalltxt] at (0.550,1.960) {8};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {czas [ms] · skala logarytmiczna};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {$n$};
+\draw[strong] (1.000,0.640) -- (2.120,1.080) -- (3.240,1.520) -- (4.360,1.960);
+\fill[ink] (1.000,0.640) circle (1.65pt);
+\fill[ink] (2.120,1.080) circle (1.65pt);
+\fill[ink] (3.240,1.520) circle (1.65pt);
+\fill[ink] (4.360,1.960) circle (1.65pt);
+}\par\vfill
+\ask{Która oś lepiej pokazuje dodatkowe milisekundy, a która stały czynnik wzrostu? Co oznacza taki sam pionowy odstęp na każdej z nich?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{12}{Jak przedstawić historię współbieżną?}
+\ctx{$P$ zapisuje 1 do rejestru, a $Q$ dwukrotnie go odczytuje. $\mathsf{inv}$ oznacza wywołanie, $\mathsf{ret}$ odpowiedź. Rejestr początkowo zawiera 0.}
+\vfill\noindent
+\exhibit{.322\linewidth}{4.72cm}{Kolejność zdarzeń $H$}{%
+\foreach \k/\ev in {1/{\mathsf{inv}_P(W(1))},2/{\mathsf{inv}_Q(R)},3/{\mathsf{ret}_Q(0)},4/{\mathsf{ret}_P(\mathrm{ok})},5/{\mathsf{inv}_Q(R)},6/{\mathsf{ret}_Q(1)}} {
+    \node[smalltxt,text=teal,anchor=east] at (1.42,{2.43-.40*(\k-1)}) {\k};
+    \node[anchor=west] at (1.63,{2.43-.40*(\k-1)}) {$\ev$};
+  }
+}\hfill%
+\exhibit{.322\linewidth}{4.72cm}{Przedziały operacji}{%
+\node at (.28,1.94) {$P$};
+  \node at (.28,.95) {$Q$};
+  \foreach \k in {1,...,6}{
+    \draw[rulegray,densely dotted,line width=.35pt] ({.74+.79*(\k-1)},.38) -- ({.74+.79*(\k-1)},2.19);
+    \node[smalltxt] at ({.74+.79*(\k-1)},.16) {\k};
+  }
+  \draw[axis] (.59,.38) -- (4.98,.38);
+  \foreach \x/\xx/\y/\op in {.74/3.11/1.94/{W(1){:}\,\mathrm{ok}},1.53/2.32/.95/{R{:}\,0},3.90/4.69/.95/{R{:}\,1}}{
+    \draw[strong] (\x,\y) -- (\xx,\y);
+    \draw[strong] (\x,{\y-.10}) -- (\x,{\y+.10});
+    \draw[strong] (\xx,{\y-.10}) -- (\xx,{\y+.10});
+    \node[above,fill=white] at ({(\x+\xx)/2},{\y+.10}) {$\op$};
+  }
+}\hfill%
+\exhibit{.322\linewidth}{4.72cm}{Projekcje na procesy}{%
+\node[anchor=west,text=teal] at (.32,2.38) {$H|P$};
+  \node[anchor=west] at (.65,1.98) {$\langle\mathsf{inv}(W(1)),\,\mathsf{ret}(\mathrm{ok})\rangle$};
+  \node[anchor=west,text=teal] at (.32,1.38) {$H|Q$};
+  \node[anchor=west] at (.65,.96) {$\langle\mathsf{inv}(R),\,\mathsf{ret}(0),$};
+  \node[anchor=west] at (.91,.55) {$\mathsf{inv}(R),\,\mathsf{ret}(1)\rangle$};
+}\par\vfill
+\ask{Który zapis wybierzecie do pokazania wyników procesu $Q$, a który do wykazania, że pierwszy odczyt nałożył się na zapis? Czego nie zachowuje projekcja?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{13}{Czy przestawić wierzchołki?}
+\ctx{Każdy wariant pokazuje te same przypisania przed zmianą i po niej.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Stały układ wierzchołków}{%
+\node[smalltxt] at (1.120,2.360) {przed};
+\node[v] (a0) at (0.400,1.930) {a};
+\node[v] (b0) at (0.400,1.150) {b};
+\node[v] (c0) at (0.400,0.370) {c};
+\node[v] (x0) at (1.900,1.930) {x};
+\node[v] (y0) at (1.900,1.150) {y};
+\node[v] (z0) at (1.900,0.370) {z};
+\draw[line] (a0) -- (x0);
+\draw[line] (b0) -- (y0);
+\draw[line] (c0) -- (z0);
+\node[smalltxt] at (3.820,2.360) {po};
+\node[v] (a1) at (3.100,1.930) {a};
+\node[v] (b1) at (3.100,1.150) {b};
+\node[v] (c1) at (3.100,0.370) {c};
+\node[v] (x1) at (4.600,1.930) {x};
+\node[v] (y1) at (4.600,1.150) {y};
+\node[v] (z1) at (4.600,0.370) {z};
+\draw[line] (a1) -- (x1);
+\draw[line] (b1) -- (z1);
+\draw[line] (c1) -- (y1);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Nowy układ po zmianie}{%
+\node[smalltxt] at (1.120,2.360) {przed};
+\node[v] (a0) at (0.400,1.930) {a};
+\node[v] (b0) at (0.400,1.150) {b};
+\node[v] (c0) at (0.400,0.370) {c};
+\node[v] (x0) at (1.900,1.930) {x};
+\node[v] (y0) at (1.900,1.150) {y};
+\node[v] (z0) at (1.900,0.370) {z};
+\draw[line] (a0) -- (x0);
+\draw[line] (b0) -- (y0);
+\draw[line] (c0) -- (z0);
+\node[smalltxt] at (3.820,2.360) {po};
+\node[v] (a1) at (3.100,1.930) {a};
+\node[v] (b1) at (3.100,1.150) {b};
+\node[v] (c1) at (3.100,0.370) {c};
+\node[v] (x1) at (4.600,1.930) {x};
+\node[v] (z1) at (4.600,1.150) {z};
+\node[v] (y1) at (4.600,0.370) {y};
+\draw[line] (a1) -- (x1);
+\draw[line] (b1) -- (z1);
+\draw[line] (c1) -- (y1);
+}\par\vfill
+\ask{Który układ ułatwia wskazanie, co się zmieniło, a który odnalezienie obecnego partnera $b$? Który odczyt utrudnia usunięcie przecięcia?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{14}{Pełne nazwy czy klucz do symboli?}
+\ctx{Ten sam schemat ma zmieścić się w jednej kolumnie artykułu o kompilatorze.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Pełne nazwy w węzłach}{%
+\node[box] (p0) at (0.950,1.920) {wejście};
+\node[box] (p1) at (3.580,1.920) {analiza składniowa};
+\node[box] (p2) at (3.580,0.650) {drzewo składniowe};
+\draw[edge] (p0) -- (p1);
+\draw[edge] (p1) -- (p2);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Symbole i klucz}{%
+\node[box] (p0) at (0.830,1.870) {I};
+\node[box] (p1) at (2.510,1.870) {P};
+\node[box] (p2) at (4.190,1.870) {T};
+\draw[edge] (p0) -- (p1);
+\draw[edge] (p1) -- (p2);
+\node[right,smalltxt] at (0.380,0.960) {I — wejście};
+\node[right,smalltxt] at (0.380,0.630) {P — analiza składniowa};
+\node[right,smalltxt] at (0.380,0.300) {T — drzewo składniowe};
+}\par\vfill
+\ask{Którą wersję wybierzecie, gdy etapy pojawiają się raz, a którą, gdy te same nazwy występują osiem razy? Co w każdym przypadku zyskuje czytelnik?}
+\end{frame}
+\begin{frame}[t,plain]\head{II\enspace Wybierzcie sposób przedstawienia}{15}{Jedno wykonanie czy wszystkie dopuszczalne?}
+\ctx{$P$ wykonuje $p_1$ przed $p_2$, a $Q$ wykonuje $q_1$ przed $q_2$. Dodatkowo $p_1$ musi poprzedzać $q_2$. To wszystkie ograniczenia.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Zarejestrowane wykonanie}{%
+\node[v] (a0) at (0.550,1.310) {$p_1$};
+\node[v] (a1) at (1.900,1.310) {$q_1$};
+\node[v] (a2) at (3.250,1.310) {$p_2$};
+\node[v] (a3) at (4.600,1.310) {$q_2$};
+\draw[edge] (a0) -- (a1);
+\draw[edge] (a1) -- (a2);
+\draw[edge] (a2) -- (a3);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Porządek częściowy}{%
+\node[v] (v0) at (1.260,0.550) {$p_1$};
+\node[v] (v1) at (1.260,1.950) {$p_2$};
+\node[v] (v2) at (3.800,0.550) {$q_1$};
+\node[v] (v3) at (3.800,1.950) {$q_2$};
+\draw[edge] (v0) -- (v1);
+\draw[edge] (v2) -- (v3);
+\draw[edge] (v0) -- (v3);
+}\par\vfill
+\ask{Który rysunek pozwala odtworzyć drugie zdarzenie w logu, a który rozstrzygnąć, czy w innym wykonaniu $q_1$ mogło być pierwsze?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{16}{Kierunek, przepływ i opóźnienie}
+\ctx{Grot wskazuje kierunek. Gruba linia oznacza 8 żądań/s, cienka 3. W prawym grafie opóźnienie co najmniej 30 ms oznaczono kolorem pomarańczowym, a mniejsze niebieskim.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Kierunek i przepływ}{%
+\node[v] (s) at (0.480,1.240) {s};
+\node[v] (a) at (2.500,2.120) {a};
+\node[v] (b) at (2.500,0.320) {b};
+\node[v] (t) at (4.560,1.240) {t};
+\draw[edge,draw=ink,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- (a);
+\draw[edge,draw=ink,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (a) -- (t);
+\draw[edge,draw=ink,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- (b);
+\draw[edge,draw=ink,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (b) -- (t);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Dodatkowo próg opóźnienia}{%
+\node[v] (s) at (0.480,1.240) {s};
+\node[v] (a) at (2.500,2.120) {a};
+\node[v] (b) at (2.500,0.320) {b};
+\node[v] (t) at (4.560,1.240) {t};
+\draw[edge,draw=blue,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- (a);
+\draw[edge,draw=orange,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (a) -- (t);
+\draw[edge,draw=orange,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- (b);
+\draw[edge,draw=blue,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (b) -- (t);
+}\par\vfill
+\ask{Czy kolor pomaga znaleźć łuk o opóźnieniu co najmniej 30 ms na drodze o większym przepływie? Kiedy potrzebowalibyście osobnego wykresu opóźnień?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{17}{Maska obok obrazu czy kontur na obrazie?}
+\ctx{Ciemne piksele obrazu wejściowego tworzą znany obiekt. Maska pokazuje obiekt wykryty przez algorytm.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Obraz i maska osobno}{%
+\path[fill=black!8] (0.400,0.470) rectangle (0.644,0.714);
+\path[fill=black!13] (0.400,0.713) rectangle (0.644,0.957);
+\path[fill=black!9] (0.400,0.956) rectangle (0.644,1.200);
+\path[fill=black!14] (0.400,1.199) rectangle (0.644,1.442);
+\path[fill=black!10] (0.400,1.441) rectangle (0.644,1.685);
+\path[fill=black!15] (0.400,1.684) rectangle (0.644,1.928);
+\path[fill=black!11] (0.400,1.927) rectangle (0.644,2.171);
+\path[fill=black!11] (0.643,0.470) rectangle (0.887,0.714);
+\path[fill=black!16] (0.643,0.713) rectangle (0.887,0.957);
+\path[fill=black!12] (0.643,0.956) rectangle (0.887,1.200);
+\path[fill=black!8] (0.643,1.199) rectangle (0.887,1.442);
+\path[fill=black!13] (0.643,1.441) rectangle (0.887,1.685);
+\path[fill=black!9] (0.643,1.684) rectangle (0.887,1.928);
+\path[fill=black!14] (0.643,1.927) rectangle (0.887,2.171);
+\path[fill=black!14] (0.886,0.470) rectangle (1.130,0.714);
+\path[fill=black!10] (0.886,0.713) rectangle (1.130,0.957);
+\path[fill=black!57] (0.886,0.956) rectangle (1.130,1.200);
+\path[fill=black!53] (0.886,1.199) rectangle (1.130,1.442);
+\path[fill=black!16] (0.886,1.441) rectangle (1.130,1.685);
+\path[fill=black!12] (0.886,1.684) rectangle (1.130,1.928);
+\path[fill=black!8] (0.886,1.927) rectangle (1.130,2.171);
+\path[fill=black!8] (1.129,0.470) rectangle (1.372,0.714);
+\path[fill=black!13] (1.129,0.713) rectangle (1.372,0.957);
+\path[fill=black!51] (1.129,0.956) rectangle (1.372,1.200);
+\path[fill=black!56] (1.129,1.199) rectangle (1.372,1.442);
+\path[fill=black!52] (1.129,1.441) rectangle (1.372,1.685);
+\path[fill=black!15] (1.129,1.684) rectangle (1.372,1.928);
+\path[fill=black!11] (1.129,1.927) rectangle (1.372,2.171);
+\path[fill=black!11] (1.371,0.470) rectangle (1.615,0.714);
+\path[fill=black!16] (1.371,0.713) rectangle (1.615,0.957);
+\path[fill=black!54] (1.371,0.956) rectangle (1.615,1.200);
+\path[fill=black!50] (1.371,1.199) rectangle (1.615,1.442);
+\path[fill=black!13] (1.371,1.441) rectangle (1.615,1.685);
+\path[fill=black!9] (1.371,1.684) rectangle (1.615,1.928);
+\path[fill=black!14] (1.371,1.927) rectangle (1.615,2.171);
+\path[fill=black!14] (1.614,0.470) rectangle (1.858,0.714);
+\path[fill=black!10] (1.614,0.713) rectangle (1.858,0.957);
+\path[fill=black!15] (1.614,0.956) rectangle (1.858,1.200);
+\path[fill=black!11] (1.614,1.199) rectangle (1.858,1.442);
+\path[fill=black!16] (1.614,1.441) rectangle (1.858,1.685);
+\path[fill=black!12] (1.614,1.684) rectangle (1.858,1.928);
+\path[fill=black!8] (1.614,1.927) rectangle (1.858,2.171);
+\path[fill=black!8] (1.857,0.470) rectangle (2.101,0.714);
+\path[fill=black!13] (1.857,0.713) rectangle (2.101,0.957);
+\path[fill=black!9] (1.857,0.956) rectangle (2.101,1.200);
+\path[fill=black!14] (1.857,1.199) rectangle (2.101,1.442);
+\path[fill=black!10] (1.857,1.441) rectangle (2.101,1.685);
+\path[fill=black!15] (1.857,1.684) rectangle (2.101,1.928);
+\path[fill=black!11] (1.857,1.927) rectangle (2.101,2.171);
+\path[draw=gray,line width=.25pt] (0.400,0.470) rectangle (2.100,2.170);
+\path[fill=black!4] (2.880,0.470) rectangle (3.124,0.714);
+\path[fill=black!4] (2.880,0.713) rectangle (3.124,0.957);
+\path[fill=black!4] (2.880,0.956) rectangle (3.124,1.200);
+\path[fill=black!4] (2.880,1.199) rectangle (3.124,1.442);
+\path[fill=black!4] (2.880,1.441) rectangle (3.124,1.685);
+\path[fill=black!4] (2.880,1.684) rectangle (3.124,1.928);
+\path[fill=black!4] (2.880,1.927) rectangle (3.124,2.171);
+\path[fill=black!4] (3.123,0.470) rectangle (3.367,0.714);
+\path[fill=black!4] (3.123,0.713) rectangle (3.367,0.957);
+\path[fill=black!4] (3.123,0.956) rectangle (3.367,1.200);
+\path[fill=black!4] (3.123,1.199) rectangle (3.367,1.442);
+\path[fill=black!4] (3.123,1.441) rectangle (3.367,1.685);
+\path[fill=black!4] (3.123,1.684) rectangle (3.367,1.928);
+\path[fill=black!4] (3.123,1.927) rectangle (3.367,2.171);
+\path[fill=black!4] (3.366,0.470) rectangle (3.610,0.714);
+\path[fill=black!4] (3.366,0.713) rectangle (3.610,0.957);
+\path[fill=black!4] (3.366,0.956) rectangle (3.610,1.200);
+\path[fill=black!88] (3.366,1.199) rectangle (3.610,1.442);
+\path[fill=black!4] (3.366,1.441) rectangle (3.610,1.685);
+\path[fill=black!4] (3.366,1.684) rectangle (3.610,1.928);
+\path[fill=black!4] (3.366,1.927) rectangle (3.610,2.171);
+\path[fill=black!4] (3.609,0.470) rectangle (3.852,0.714);
+\path[fill=black!4] (3.609,0.713) rectangle (3.852,0.957);
+\path[fill=black!88] (3.609,0.956) rectangle (3.852,1.200);
+\path[fill=black!88] (3.609,1.199) rectangle (3.852,1.442);
+\path[fill=black!88] (3.609,1.441) rectangle (3.852,1.685);
+\path[fill=black!4] (3.609,1.684) rectangle (3.852,1.928);
+\path[fill=black!4] (3.609,1.927) rectangle (3.852,2.171);
+\path[fill=black!4] (3.851,0.470) rectangle (4.095,0.714);
+\path[fill=black!4] (3.851,0.713) rectangle (4.095,0.957);
+\path[fill=black!88] (3.851,0.956) rectangle (4.095,1.200);
+\path[fill=black!88] (3.851,1.199) rectangle (4.095,1.442);
+\path[fill=black!4] (3.851,1.441) rectangle (4.095,1.685);
+\path[fill=black!4] (3.851,1.684) rectangle (4.095,1.928);
+\path[fill=black!4] (3.851,1.927) rectangle (4.095,2.171);
+\path[fill=black!4] (4.094,0.470) rectangle (4.338,0.714);
+\path[fill=black!4] (4.094,0.713) rectangle (4.338,0.957);
+\path[fill=black!4] (4.094,0.956) rectangle (4.338,1.200);
+\path[fill=black!88] (4.094,1.199) rectangle (4.338,1.442);
+\path[fill=black!4] (4.094,1.441) rectangle (4.338,1.685);
+\path[fill=black!4] (4.094,1.684) rectangle (4.338,1.928);
+\path[fill=black!4] (4.094,1.927) rectangle (4.338,2.171);
+\path[fill=black!4] (4.337,0.470) rectangle (4.581,0.714);
+\path[fill=black!4] (4.337,0.713) rectangle (4.581,0.957);
+\path[fill=black!4] (4.337,0.956) rectangle (4.581,1.200);
+\path[fill=black!4] (4.337,1.199) rectangle (4.581,1.442);
+\path[fill=black!4] (4.337,1.441) rectangle (4.581,1.685);
+\path[fill=black!4] (4.337,1.684) rectangle (4.581,1.928);
+\path[fill=black!4] (4.337,1.927) rectangle (4.581,2.171);
+\path[draw=gray,line width=.25pt] (2.880,0.470) rectangle (4.580,2.170);
+\node[smalltxt] at (1.250,0.250) {obraz};
+\node[smalltxt] at (3.730,0.250) {maska};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Kontur maski na obrazie}{%
+\path[fill=black!8] (1.630,0.320) rectangle (1.900,0.590);
+\path[fill=black!13] (1.630,0.589) rectangle (1.900,0.858);
+\path[fill=black!9] (1.630,0.857) rectangle (1.900,1.127);
+\path[fill=black!14] (1.630,1.126) rectangle (1.900,1.395);
+\path[fill=black!10] (1.630,1.394) rectangle (1.900,1.664);
+\path[fill=black!15] (1.630,1.663) rectangle (1.900,1.932);
+\path[fill=black!11] (1.630,1.931) rectangle (1.900,2.201);
+\path[fill=black!11] (1.899,0.320) rectangle (2.168,0.590);
+\path[fill=black!16] (1.899,0.589) rectangle (2.168,0.858);
+\path[fill=black!12] (1.899,0.857) rectangle (2.168,1.127);
+\path[fill=black!8] (1.899,1.126) rectangle (2.168,1.395);
+\path[fill=black!13] (1.899,1.394) rectangle (2.168,1.664);
+\path[fill=black!9] (1.899,1.663) rectangle (2.168,1.932);
+\path[fill=black!14] (1.899,1.931) rectangle (2.168,2.201);
+\path[fill=black!14] (2.167,0.320) rectangle (2.437,0.590);
+\path[fill=black!10] (2.167,0.589) rectangle (2.437,0.858);
+\path[fill=black!57] (2.167,0.857) rectangle (2.437,1.127);
+\path[fill=black!53] (2.167,1.126) rectangle (2.437,1.395);
+\path[fill=black!16] (2.167,1.394) rectangle (2.437,1.664);
+\path[fill=black!12] (2.167,1.663) rectangle (2.437,1.932);
+\path[fill=black!8] (2.167,1.931) rectangle (2.437,2.201);
+\path[fill=black!8] (2.436,0.320) rectangle (2.705,0.590);
+\path[fill=black!13] (2.436,0.589) rectangle (2.705,0.858);
+\path[fill=black!51] (2.436,0.857) rectangle (2.705,1.127);
+\path[fill=black!56] (2.436,1.126) rectangle (2.705,1.395);
+\path[fill=black!52] (2.436,1.394) rectangle (2.705,1.664);
+\path[fill=black!15] (2.436,1.663) rectangle (2.705,1.932);
+\path[fill=black!11] (2.436,1.931) rectangle (2.705,2.201);
+\path[fill=black!11] (2.704,0.320) rectangle (2.974,0.590);
+\path[fill=black!16] (2.704,0.589) rectangle (2.974,0.858);
+\path[fill=black!54] (2.704,0.857) rectangle (2.974,1.127);
+\path[fill=black!50] (2.704,1.126) rectangle (2.974,1.395);
+\path[fill=black!13] (2.704,1.394) rectangle (2.974,1.664);
+\path[fill=black!9] (2.704,1.663) rectangle (2.974,1.932);
+\path[fill=black!14] (2.704,1.931) rectangle (2.974,2.201);
+\path[fill=black!14] (2.973,0.320) rectangle (3.242,0.590);
+\path[fill=black!10] (2.973,0.589) rectangle (3.242,0.858);
+\path[fill=black!15] (2.973,0.857) rectangle (3.242,1.127);
+\path[fill=black!11] (2.973,1.126) rectangle (3.242,1.395);
+\path[fill=black!16] (2.973,1.394) rectangle (3.242,1.664);
+\path[fill=black!12] (2.973,1.663) rectangle (3.242,1.932);
+\path[fill=black!8] (2.973,1.931) rectangle (3.242,2.201);
+\path[fill=black!8] (3.241,0.320) rectangle (3.511,0.590);
+\path[fill=black!13] (3.241,0.589) rectangle (3.511,0.858);
+\path[fill=black!9] (3.241,0.857) rectangle (3.511,1.127);
+\path[fill=black!14] (3.241,1.126) rectangle (3.511,1.395);
+\path[fill=black!10] (3.241,1.394) rectangle (3.511,1.664);
+\path[fill=black!15] (3.241,1.663) rectangle (3.511,1.932);
+\path[fill=black!11] (3.241,1.931) rectangle (3.511,2.201);
+\draw[outline] (2.167,1.126) -- (2.436,1.126);
+\draw[outline] (2.167,1.394) -- (2.436,1.394);
+\draw[outline] (2.167,1.126) -- (2.167,1.394);
+\draw[outline] (2.436,0.857) -- (2.704,0.857);
+\draw[outline] (2.436,0.857) -- (2.436,1.126);
+\draw[outline] (2.436,1.663) -- (2.704,1.663);
+\draw[outline] (2.436,1.394) -- (2.436,1.663);
+\draw[outline] (2.704,1.394) -- (2.704,1.663);
+\draw[outline] (2.704,0.857) -- (2.973,0.857);
+\draw[outline] (2.973,0.857) -- (2.973,1.126);
+\draw[outline] (2.704,1.394) -- (2.973,1.394);
+\draw[outline] (2.973,1.126) -- (3.241,1.126);
+\draw[outline] (2.973,1.394) -- (3.241,1.394);
+\draw[outline] (3.241,1.126) -- (3.241,1.394);
+\path[draw=gray,line width=.25pt] (1.630,0.320) rectangle (3.510,2.200);
+}\par\vfill
+\ask{Gdzie łatwiej znaleźć pominięty piksel? Kiedy nałożony kontur zacznie przesłaniać błąd, którego szukacie?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{18}{Czy wpisywać liczby w komórki mapy?}
+\ctx{Mapy pokazują te same dane w dwóch chwilach. Wszystkie używają wspólnej skali od 0 do 8.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Sam kolor}{%
+\node[] at (1.370,2.100) {$t=0$};
+\path[fill=teal!0,draw=white] (0.840,1.230) rectangle (1.370,1.760);
+\path[fill=teal!23,draw=white] (1.370,1.230) rectangle (1.900,1.760);
+\path[fill=teal!47,draw=white] (0.840,0.700) rectangle (1.370,1.230);
+\path[fill=teal!23,draw=white] (1.370,0.700) rectangle (1.900,1.230);
+\path[fill=teal!0] (0.840,0.490) rectangle (0.906,0.590);
+\path[fill=teal!6] (0.906,0.490) rectangle (0.972,0.590);
+\path[fill=teal!12] (0.972,0.490) rectangle (1.039,0.590);
+\path[fill=teal!19] (1.039,0.490) rectangle (1.105,0.590);
+\path[fill=teal!25] (1.105,0.490) rectangle (1.171,0.590);
+\path[fill=teal!31] (1.171,0.490) rectangle (1.238,0.590);
+\path[fill=teal!38] (1.238,0.490) rectangle (1.304,0.590);
+\path[fill=teal!44] (1.304,0.490) rectangle (1.370,0.590);
+\path[fill=teal!50] (1.370,0.490) rectangle (1.436,0.590);
+\path[fill=teal!57] (1.436,0.490) rectangle (1.502,0.590);
+\path[fill=teal!63] (1.502,0.490) rectangle (1.569,0.590);
+\path[fill=teal!69] (1.569,0.490) rectangle (1.635,0.590);
+\path[fill=teal!76] (1.635,0.490) rectangle (1.701,0.590);
+\path[fill=teal!82] (1.701,0.490) rectangle (1.768,0.590);
+\path[fill=teal!88] (1.768,0.490) rectangle (1.834,0.590);
+\path[fill=teal!95] (1.834,0.490) rectangle (1.900,0.590);
+\node[below,smalltxt] at (0.840,0.400) {0};
+\node[below,smalltxt] at (1.900,0.400) {8};
+\node[] at (3.800,2.100) {$t=1$};
+\path[fill=teal!0,draw=white] (3.270,1.230) rectangle (3.800,1.760);
+\path[fill=teal!47,draw=white] (3.800,1.230) rectangle (4.330,1.760);
+\path[fill=teal!95,draw=white] (3.270,0.700) rectangle (3.800,1.230);
+\path[fill=teal!47,draw=white] (3.800,0.700) rectangle (4.330,1.230);
+\path[fill=teal!0] (3.270,0.490) rectangle (3.336,0.590);
+\path[fill=teal!6] (3.336,0.490) rectangle (3.402,0.590);
+\path[fill=teal!12] (3.402,0.490) rectangle (3.469,0.590);
+\path[fill=teal!19] (3.469,0.490) rectangle (3.535,0.590);
+\path[fill=teal!25] (3.535,0.490) rectangle (3.601,0.590);
+\path[fill=teal!31] (3.601,0.490) rectangle (3.667,0.590);
+\path[fill=teal!38] (3.667,0.490) rectangle (3.734,0.590);
+\path[fill=teal!44] (3.734,0.490) rectangle (3.800,0.590);
+\path[fill=teal!50] (3.800,0.490) rectangle (3.866,0.590);
+\path[fill=teal!57] (3.866,0.490) rectangle (3.933,0.590);
+\path[fill=teal!63] (3.933,0.490) rectangle (3.999,0.590);
+\path[fill=teal!69] (3.999,0.490) rectangle (4.065,0.590);
+\path[fill=teal!76] (4.065,0.490) rectangle (4.131,0.590);
+\path[fill=teal!82] (4.131,0.490) rectangle (4.197,0.590);
+\path[fill=teal!88] (4.197,0.490) rectangle (4.264,0.590);
+\path[fill=teal!95] (4.264,0.490) rectangle (4.330,0.590);
+\node[below,smalltxt] at (3.270,0.400) {0};
+\node[below,smalltxt] at (4.330,0.400) {8};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Kolor i liczby}{%
+\node[] at (1.370,2.100) {$t=0$};
+\path[fill=teal!0,draw=white] (0.840,1.230) rectangle (1.370,1.760);
+\node[ink,smalltxt] at (1.105,1.495) {0};
+\path[fill=teal!23,draw=white] (1.370,1.230) rectangle (1.900,1.760);
+\node[ink,smalltxt] at (1.635,1.495) {2};
+\path[fill=teal!47,draw=white] (0.840,0.700) rectangle (1.370,1.230);
+\node[ink,smalltxt] at (1.105,0.965) {4};
+\path[fill=teal!23,draw=white] (1.370,0.700) rectangle (1.900,1.230);
+\node[ink,smalltxt] at (1.635,0.965) {2};
+\path[fill=teal!0] (0.840,0.490) rectangle (0.906,0.590);
+\path[fill=teal!6] (0.906,0.490) rectangle (0.972,0.590);
+\path[fill=teal!12] (0.972,0.490) rectangle (1.039,0.590);
+\path[fill=teal!19] (1.039,0.490) rectangle (1.105,0.590);
+\path[fill=teal!25] (1.105,0.490) rectangle (1.171,0.590);
+\path[fill=teal!31] (1.171,0.490) rectangle (1.238,0.590);
+\path[fill=teal!38] (1.238,0.490) rectangle (1.304,0.590);
+\path[fill=teal!44] (1.304,0.490) rectangle (1.370,0.590);
+\path[fill=teal!50] (1.370,0.490) rectangle (1.436,0.590);
+\path[fill=teal!57] (1.436,0.490) rectangle (1.502,0.590);
+\path[fill=teal!63] (1.502,0.490) rectangle (1.569,0.590);
+\path[fill=teal!69] (1.569,0.490) rectangle (1.635,0.590);
+\path[fill=teal!76] (1.635,0.490) rectangle (1.701,0.590);
+\path[fill=teal!82] (1.701,0.490) rectangle (1.768,0.590);
+\path[fill=teal!88] (1.768,0.490) rectangle (1.834,0.590);
+\path[fill=teal!95] (1.834,0.490) rectangle (1.900,0.590);
+\node[below,smalltxt] at (0.840,0.400) {0};
+\node[below,smalltxt] at (1.900,0.400) {8};
+\node[] at (3.800,2.100) {$t=1$};
+\path[fill=teal!0,draw=white] (3.270,1.230) rectangle (3.800,1.760);
+\node[ink,smalltxt] at (3.535,1.495) {0};
+\path[fill=teal!47,draw=white] (3.800,1.230) rectangle (4.330,1.760);
+\node[ink,smalltxt] at (4.065,1.495) {4};
+\path[fill=teal!95,draw=white] (3.270,0.700) rectangle (3.800,1.230);
+\node[white,smalltxt] at (3.535,0.965) {8};
+\path[fill=teal!47,draw=white] (3.800,0.700) rectangle (4.330,1.230);
+\node[ink,smalltxt] at (4.065,0.965) {4};
+\path[fill=teal!0] (3.270,0.490) rectangle (3.336,0.590);
+\path[fill=teal!6] (3.336,0.490) rectangle (3.402,0.590);
+\path[fill=teal!12] (3.402,0.490) rectangle (3.469,0.590);
+\path[fill=teal!19] (3.469,0.490) rectangle (3.535,0.590);
+\path[fill=teal!25] (3.535,0.490) rectangle (3.601,0.590);
+\path[fill=teal!31] (3.601,0.490) rectangle (3.667,0.590);
+\path[fill=teal!38] (3.667,0.490) rectangle (3.734,0.590);
+\path[fill=teal!44] (3.734,0.490) rectangle (3.800,0.590);
+\path[fill=teal!50] (3.800,0.490) rectangle (3.866,0.590);
+\path[fill=teal!57] (3.866,0.490) rectangle (3.933,0.590);
+\path[fill=teal!63] (3.933,0.490) rectangle (3.999,0.590);
+\path[fill=teal!69] (3.999,0.490) rectangle (4.065,0.590);
+\path[fill=teal!76] (4.065,0.490) rectangle (4.131,0.590);
+\path[fill=teal!82] (4.131,0.490) rectangle (4.197,0.590);
+\path[fill=teal!88] (4.197,0.490) rectangle (4.264,0.590);
+\path[fill=teal!95] (4.264,0.490) rectangle (4.330,0.590);
+\node[below,smalltxt] at (3.270,0.400) {0};
+\node[below,smalltxt] at (4.330,0.400) {8};
+}\par\vfill
+\ask{Co zyskujemy, wpisując liczbę w każdą komórkę? Czy zachowalibyście liczby po przejściu od 4 do 400 komórek na tej samej powierzchni?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{19}{Pamięć jako trzecia zmienna}
+\ctx{Każda litera oznacza metodę. Na wykresie pole koła oznacza zużycie pamięci. Trzy rozmiary odpowiadają 2, 4 i 8 GB.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Czas, jakość i pamięć na wykresie}{%
+\draw[axis] (0.650,0.500) -- (4.750,0.500);
+\draw[axis] (0.650,0.500) -- (0.650,2.100);
+\draw[gridline] (1.440,0.500) -- (1.440,0.435);
+\node[below,smalltxt] at (1.440,0.410) {20};
+\draw[gridline] (2.860,0.500) -- (2.860,0.435);
+\node[below,smalltxt] at (2.860,0.410) {40};
+\draw[gridline] (4.280,0.500) -- (4.280,0.435);
+\node[below,smalltxt] at (4.280,0.410) {60};
+\draw[gridline] (0.590,0.880) -- (0.650,0.880);
+\node[left,smalltxt] at (0.550,0.880) {6};
+\draw[gridline] (0.590,1.620) -- (0.650,1.620);
+\node[left,smalltxt] at (0.550,1.620) {8};
+\draw[gridline] (0.590,1.990) -- (0.650,1.990);
+\node[left,smalltxt] at (0.550,1.990) {9};
+\node[anchor=north west,smalltxt] at (0.650,2.520) {jakość [pkt]};
+\node[anchor=south east,smalltxt] at (4.750,-0.230) {czas [ms]};
+\fill[teal] (1.440,1.620) circle (2.0506096654409878pt);
+\node[above,smalltxt] at (1.440,1.750) {A};
+\fill[teal] (2.860,1.990) circle (4.1012193308819755pt);
+\node[above,smalltxt] at (2.860,2.120) {B};
+\fill[teal] (2.150,0.880) circle (2.9pt);
+\node[above,smalltxt] at (2.150,1.010) {C};
+\fill[teal] (4.280,1.620) circle (2.9pt);
+\node[above,smalltxt] at (4.280,1.750) {D};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Wartości liczbowe}{%
+\node[smalltxt,teal] at (0.700,2.200) {met.};
+\node[smalltxt,teal] at (1.900,2.200) {ms};
+\node[smalltxt,teal] at (3.100,2.200) {pkt};
+\node[smalltxt,teal] at (4.340,2.200) {GB};
+\node[smalltxt] at (0.700,1.770) {A};
+\node[smalltxt] at (1.900,1.770) {20};
+\node[smalltxt] at (3.100,1.770) {8};
+\node[smalltxt] at (4.340,1.770) {2};
+\node[smalltxt] at (0.700,1.340) {B};
+\node[smalltxt] at (1.900,1.340) {40};
+\node[smalltxt] at (3.100,1.340) {9};
+\node[smalltxt] at (4.340,1.340) {8};
+\node[smalltxt] at (0.700,0.910) {C};
+\node[smalltxt] at (1.900,0.910) {30};
+\node[smalltxt] at (3.100,0.910) {6};
+\node[smalltxt] at (4.340,0.910) {4};
+\node[smalltxt] at (0.700,0.480) {D};
+\node[smalltxt] at (1.900,0.480) {60};
+\node[smalltxt] at (3.100,0.480) {8};
+\node[smalltxt] at (4.340,0.480) {4};
+}\par\vfill
+\ask{Czy pole koła pomaga wybrać najszybszą metodę o jakości co najmniej 8 pkt i pamięci do 4 GB? Kiedy tabelę łatwiej odczytać?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{20}{Czy pokazać także niewybrane drogi?}
+\ctx{Liczby przy łukach oznaczają czas w minutach. Wyróżniona droga prowadzi z $s$ do $t$.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Wybrana droga}{%
+\node[v] (s) at (0.390,1.300) {s};
+\node[v] (a) at (2.680,2.170) {a};
+\node[v] (b) at (1.500,0.340) {b};
+\node[v] (t) at (4.750,1.310) {t};
+\draw[edge,teal,line width=1.35pt] (a) -- node[midway,above,sloped,tag] {4} (t);
+\draw[edge,teal,line width=1.35pt] (s) -- node[midway,below,sloped,tag] {2} (b);
+\draw[edge,teal,line width=1.35pt] (b) -- node[midway,left,tag] {1} (a);
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Droga na tle pełnej sieci}{%
+\node[v] (s) at (0.390,1.300) {s};
+\node[v] (a) at (2.680,2.170) {a};
+\node[v] (b) at (1.500,0.340) {b};
+\node[v] (t) at (4.750,1.310) {t};
+\draw[edge,draw=gray,dashed] (s) -- node[midway,above,sloped,tag] {4} (a);
+\draw[edge,teal,line width=1.35pt] (a) -- node[midway,above,sloped,tag] {4} (t);
+\draw[edge,teal,line width=1.35pt] (s) -- node[midway,below,sloped,tag] {2} (b);
+\draw[edge,draw=gray,dashed] (b) -- node[midway,below,sloped,tag] {9} (t);
+\draw[edge,teal,line width=1.35pt] (b) -- node[midway,left,tag] {1} (a);
+}\par\vfill
+\ask{Czy dodać pozostałe łuki do instrukcji przejścia? A do ilustracji uzasadniającej, że wybrana droga jest najkrótsza?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{21}{Kiedy warto powiększyć fragment mapy?}
+\ctx{Dwie mapy pokazują te same punkty. Przerywana granica $x=0{,}50$ dzieli obszar na dwie części. Punkty leżą na tej samej wysokości.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{A. Mapa z odległością w podpisie}{%
+\path[line] (1.43,0.3) rectangle (3.38,2.25);
+\draw[blue,dashed,line width=.6pt] (2.405,0.3) -- (2.405,2.25);
+\fill[teal] (2.3855,1.3725) circle (1.35pt);
+\fill[teal] (2.4245,1.3725) circle (1.35pt);
+\node[smalltxt] at (2.4,-0.02) {odległość: $0{,}02$};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{B. Mapa z powiększeniem}{%
+\path[line] (0.24,0.56) rectangle (1.61,1.9300000000000002);
+\draw[blue,dashed,line width=.6pt] (0.925,0.56) -- (0.925,1.9300000000000002);
+\fill[teal] (0.9113,1.3135000000000003) circle (1.35pt);
+\fill[teal] (0.9387000000000001,1.3135000000000003) circle (1.35pt);
+\path[draw=teal] (0.8270000000000001,1.2155000000000002) rectangle (1.0230000000000001,1.4115000000000004);
+\draw[teal,densely dotted] (1.0230000000000001,1.4115000000000004) -- (2.4,1.98);
+\draw[teal,densely dotted] (1.0230000000000001,1.2155000000000002) -- (2.4,0.48);
+\path[line] (2.4,0.48) rectangle (4.9,1.98);
+\draw[blue,dashed,line width=.6pt] (3.65,0.48) -- (3.65,1.98);
+\fill[teal] (3.03,1.23) circle (1.9pt);
+\fill[teal] (4.27,1.23) circle (1.9pt);
+\node[below,smalltxt] at (3.03,1.04) {0,49};
+\node[below,smalltxt] at (4.27,1.04) {0,51};
+\node[smalltxt] at (3.65,2.27) {powiększenie};
+}\par\vfill
+\ask{Która mapa wystarczy, by podać odległość? Którą wybierzecie, by czytelnik zobaczył, że granica przebiega między punktami?}
+\end{frame}
+\begin{frame}[t,plain]\head{III\enspace Razem czy osobno?}{22}{Jedna sieć, dwa pomiary alarmów}
+\ctx{O 9.00 i 9.10 sprawdzono każde łącze tej samej sieci. Pełne kółko ($\bullet$) oznacza alarm, puste ($\circ$) oznacza brak alarmu.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{A. Dwa pomiary przy każdym łączu}{%
+\node at (2.56,2.38) {najpierw 9.00, potem 9.10};
+\foreach \name/\x/\y in {A/0.55/0.97,B/2.56/1.94,C/2.56/0,D/4.55/0.97}
+  \node[obj] (\name) at (\x,\y) {\strut\textbf{\name}};
+\foreach \src/\dst/\firstfill/\secondfill in {A/B/white/white,B/D/ink/ink,A/C/ink/white,C/D/white/ink}{
+  \draw[line] (\src) -- (\dst) coordinate[midway] (M);
+  \begin{scope}[shift={(M)}]
+    \fill[white] (-.29,-.12) rectangle (.29,.12);
+    \draw[line,fill=\firstfill] (-.115,0) circle (.085);
+    \draw[line,fill=\secondfill] (.115,0) circle (.085);
+  \end{scope}
+}
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{B. Osobny graf dla każdego pomiaru}{%
+\foreach \offset/\timeval/\acfill/\cdfill in {0/9.00/ink/white,2.64/9.10/white/ink}{
+  \begin{scope}[xshift=\offset cm]
+    \node at (1.22,2.38) {\timeval};
+    \foreach \name/\x/\y in {A/.15/.97,B/1.22/1.94,C/1.22/0,D/2.29/.97}
+      \node[obj] (\name) at (\x,\y) {\strut\textbf{\name}};
+    \foreach \src/\dst/\status in {A/B/white,B/D/ink,A/C/\acfill,C/D/\cdfill}{
+      \draw[line] (\src) -- (\dst) coordinate[midway] (M);
+      \draw[line,fill=\status] (M) circle (.085);
+    }
+  \end{scope}
+}
+}\par\vfill
+\ask{Wskażcie nowy alarm i węzeł z dwoma alarmami o 9.10. Który układ ułatwia każde z tych zadań i dlaczego?}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{23}{Czego nie widać w zapisie kolejności?}
+\vfill
+{\fontsize{15}{18}\selectfont Na stole leży pięć strzałek podpisanych literami. W notatkach zapisano tylko ich kolejność.\par}
+\vspace{2.8mm}
+\begin{center}{\fontsize{18}{21}\selectfont
+\begin{tabular}{@{}c@{\hspace{12mm}}c@{}}
+{\fontsize{11}{13}\selectfont przed zmianą} & {\fontsize{11}{13}\selectfont po zmianie}\\[1mm]
+$A\;B\;C\;D\;E$ & $A\;D\;C\;B\;E$
+\end{tabular}}\end{center}
+{\fontsize{15}{18}\selectfont Początkowo wszystkie strzałki wskazywały w prawo. Po zmianie $B$, $C$ i $D$ wskazują w lewo, a $A$ i $E$ nadal w prawo.\par}
+\vfill\ask{Zastąpcie zapis literowy rysunkiem. Pokażcie, że $B$ i $D$ zamieniły się miejscami, a strzałka $C$ zmieniła kierunek, choć pozostała na miejscu.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{24}{Jak pokazać przecięcia czterech zbiorów?}
+\vfill
+{\fontsize{15}{18}\selectfont Każde dwa spośród zbiorów $A$, $B$, $C$, $D$ mają wspólny punkt. Spośród przecięć trzech zbiorów niepuste jest tylko $A\cap B\cap C$.\par}
+\vfill\ask{Narysujcie przykład. Wyróżnijcie wspólny punkt $A$, $B$ i $C$. Pokażcie, gdzie $D$ spotyka każdy z tych zbiorów z osobna.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{25}{Kiedy kończy się trzeci blok?}
+\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Odczyt bloku trwa 2 ms. Dopiero potem procesor może zacząć jego przetwarzanie, które trwa 3 ms. Czytnik i procesor obsługują po jednym bloku naraz i mogą pracować równolegle. Wczytane bloki mogą czekać w buforze.\par}\vfill\ask{Narysujcie harmonogram dla trzech bloków A, B i C, który pokaże najwcześniejszą możliwą chwilę zakończenia całej pracy.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{26}{Moment oznaczenia wierzchołka w BFS}
+\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Przeszukiwanie wszerz (BFS) startuje w $s$. Łuki to $s\to a$, $s\to b$, $a\to t$, $b\to t$. Podczas przetwarzania $s$ do kolejki FIFO trafia najpierw $a$, potem $b$.\par}\vfill\ask{Narysujcie moment, w którym oznaczenie $t$ już przy dodaniu do kolejki zapobiega ponownemu dodaniu tego wierzchołka.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{27}{Czy kolejność przekształceń ma znaczenie?}
+\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Obracamy znaczek o $90^\circ$ w prawo wokół środka kwadratu albo odbijamy go względem pionowej osi kwadratu.
+\begin{center}\begin{tikzpicture}\path[fill=teal] (0.0,0.37) rectangle (0.37,0.74);
+\path[fill=teal] (0.0,0.74) rectangle (0.37,1.1099999999999999);
+\path[fill=teal] (0.37,0.37) rectangle (0.74,0.74);
+\draw[draw=ink,line width=.35pt] (0,0.0) -- (1.1099999999999999,0.0);
+\draw[draw=ink,line width=.35pt] (0.0,0) -- (0.0,1.1099999999999999);
+\draw[draw=ink,line width=.35pt] (0,0.37) -- (1.1099999999999999,0.37);
+\draw[draw=ink,line width=.35pt] (0.37,0) -- (0.37,1.1099999999999999);
+\draw[draw=ink,line width=.35pt] (0,0.74) -- (1.1099999999999999,0.74);
+\draw[draw=ink,line width=.35pt] (0.74,0) -- (0.74,1.1099999999999999);
+\draw[draw=ink,line width=.35pt] (0,1.1099999999999999) -- (1.1099999999999999,1.1099999999999999);
+\draw[draw=ink,line width=.35pt] (1.1099999999999999,0) -- (1.1099999999999999,1.1099999999999999);
+\end{tikzpicture}\end{center}\par}\vfill\ask{Pokażcie na jednym rysunku, dlaczego obrót przed odbiciem daje dla tego znaczka inny wynik niż wykonanie tych operacji w odwrotnej kolejności.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{28}{Automat dla przeplotów liter $a$, $b$, $c$}
+\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Automat przyjmuje słowa zawierające każdą z liter $a,b,c$ dokładnie raz. Trzy bity stanu mówią, które litery już wystąpiły. Startujemy w $000$, akceptujemy w $111$. Odczyt litery zmienia jej bit z 0 na 1. Powtórzenie litery oznacza odrzucenie.\par}\vfill\ask{Narysujcie automat na krawędziach kostki. Dobierzcie kierunek dla każdej litery tak, by można było prześledzić wszystkie sześć słów od $000$ do $111$.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{29}{Pamięć jest wolna, ale czy w jednym kawałku?}
+\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Wolne są komórki pamięci 1–3 oraz 6–10. Program najpierw potrzebuje bloku A o długości 3, potem bloku B o długości 5. Każdy blok musi zajmować kolejne komórki i po przydziale pozostaje na miejscu.\par}\vfill\ask{Narysujcie dwa możliwe przydziały bloku A, żeby pokazać, dlaczego tylko jeden z nich zostawia miejsce na blok B.}
+\end{frame}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{30}{Ruch i opóźnienia w jednej sieci}
+\vfill{\color{teal}\bfseries Dane do przykładu}\par\vspace{2mm}{\fontsize{15}{18}\selectfont \begin{center}\begin{tabular}{lcc}Droga & Przepływ na obu łukach & Opóźnienia kolejnych łuków\\$s\to a\to t$ & 8 żądań/s & 12 i 32 ms\\$s\to b\to t$ & 3 żądania/s & 35 i 14 ms\end{tabular}\end{center}\par}\vfill\ask{Narysujcie jedną ilustrację do zdania „Na drodze o większym przepływie dopiero drugi łuk przekracza próg 30 ms”.}
+\end{frame}
+\ifklucz
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Jak prowadzić dyskusję?}
+\ctx{Przy 30 zadaniach po 3 minuty nie zostaje czas na dłuższe omówienie. Na jedno spotkanie można wybrać 18 zadań, a pozostałe zachować na kolejne zajęcia.}\vspace{3mm}
+\nline{I}{Po odczytaniu przykładu poproś o jedną zasadę własnymi słowami.}
+\nline{II}{Dwie osoby mogą bronić różnych rysunków, wskazując cel autora.}
+\nline{III}{Zapytaj, jakie pytanie staje się łatwiejsze po dodaniu informacji i co widać gorzej.}
+\nline{IV}{Jedna osoba szkicuje na tablicy. Grupa sprawdza, czy da się z rysunku odczytać podaną tezę.}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Rodzaje ilustracji w zestawie}
+\ctx{Numery wskazują przykładowe zadania. Grupy mogą się pokrywać.}\vspace{3mm}
+\begin{columns}[T,onlytextwidth]\column{.50\textwidth}
+\nline{01, 07}{Wykresy danych empirycznych}
+\nline{03}{Wykresy funkcji}
+\nline{04}{Konstrukcje geometryczne}
+\nline{09, 10}{Struktury dyskretne i grafy}
+\nline{24, 27}{Diagramy zbiorów i odwzorowań}
+\column{.49\textwidth}
+\nline{26, 28}{Schematy algorytmów i automaty}
+\nline{16, 30}{Schematy sieci i systemów}
+\nline{12, 25}{Historie i przebiegi obliczeń}
+\nline{06, 18}{Mapy pól i macierzy}
+\nline{17}{Obrazy dokumentujące wynik}
+\end{columns}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 01–03}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{01}{Więcej błędów popełniono w zbiorze B (20), a większy odsetek błędów wystąpił w zbiorze A (8/10 wobec 20/100). Przy porównywaniu częstości podajemy mianownik albo odsetek i liczebność próby.}
+\nline{02}{Nie wykonano takiego pomiaru. Linia daje przewidywanie pod założeniem interpolacji. Oznaczenie punktów i nazwanie modelu zapobiegają pomyleniu tych dwóch informacji.}
+\nline{03}{W punkcie 1 funkcja nie jest określona, choć jej granica wynosi 2. B pokazuje wyłączenie. Szczegóły zmieniające obiekt matematyczny wymagają czytelnego oznaczenia.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 04–07}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{04}{A sugeruje prostopadłość środkowej i równość ramion. W B równość połówek wynika ze znaczników. Warto oddzielić to, co założone, od własności przypadkiem widocznych na szkicu.}
+\nline{05}{Na prawym wykresie zbiór testowy oznaczają puste kwadraty. Ważny podział powinien pozostać czytelny także w warunkach, w których barwy są trudne do odróżnienia.}
+\nline{06}{Wartość wzrosła z 4 do 8. Jeżeli kolor ma pozwalać na porównanie bezpośrednie, tej samej wartości przypisujemy ten sam odcień. Skala lokalna służy innemu celowi.}
+\nline{07}{Średnia obu metod wynosi 10 ms. W metodzie B jedna próba trwała 14 ms. Kiedy wniosek dotyczy przekroczeń, pokazujemy obserwacje, ich rozkład lub bezpośrednio liczbę przekroczeń.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 08–11}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{08}{Różnica to 4 ms w obu przypadkach, a ilorazy wynoszą 2 i 1,5. W drugim zdaniu przyspieszenie oznacza iloraz czasu przed zmianą i po niej. Z samych różnic nie odzyskamy ilorazów ani odwrotnie.}
+\nline{09}{A umieszcza klasy w osobnych kolumnach. B prowadzi trzy drogi przez $a,b,c$ bez przecięć. Kosztem układu A jest trudniejsze śledzenie drogi, natomiast w B jedna klasa zajmuje dwa przeciwległe końce.}
+\nline{10}{Graf ułatwia prześledzenie np. $1\to2\to3\to1$. Macierz daje jednoznaczną odpowiedź w komórce $(4,1)$, w tym przypadku zero. W gęstym grafie rośnie koszt śledzenia strzałek.}
+\nline{11}{Na osi liniowej równe odstępy oznaczają równe różnice. Tu przybywa 1, 2 i 4 ms. Na osi logarytmicznej równe odstępy odpowiadają równym ilorazom. Tu czas podwaja się w każdym kroku.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 12–15}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{12}{Projekcja $H|Q$ daje 0, potem 1. Na diagramie odczyt $[2,3]$ mieści się w przedziale zapisu $[1,4]$, a drugi odczyt $[5,6]$ następuje później. Te same projekcje daje kolejność zdarzeń $2,3,1,4,5,6$, w której operacje są rozłączne. Model historii: Herlihy i Wing (1990), § 2.1.}
+\nline{13}{W obu wariantach $b$ jest teraz połączone z $z$. Stałe pozycje uwidaczniają zamianę partnerów $b,c$. Wyrównanie par w jednej linii ułatwia odczyt bieżącego stanu, ale zmiana kryje się w etykietach.}
+\nline{14}{Pełne nazwy można odczytać bez szukania legendy. Symbole oszczędzają miejsce przy wielu powtórzeniach, ale wymagają nauczenia się klucza. Długie nazwy można też rozłożyć na drugi wiersz.}
+\nline{15}{W logu na drugim miejscu jest $q_1$. Porządek częściowy dopuszcza wykonanie $q_1$ jako pierwszego zdarzenia. Wybór rysunku zależy od tego, czy piszemy o obserwacji, czy o ograniczeniach systemu.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 16–19}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{16}{Większy przepływ ma droga przez $a$, a próg opóźnienia przekracza $a\to t$. Połączenie informacji pomaga powiązać próg z trasą, ale kolor koduje tylko dwie klasy. Do dokładnego porównania w ms potrzebne są liczby lub osobna skala.}
+\nline{17}{Pominięty piksel leży w lewym dolnym rogu ciemnego bloku. Kontur od razu wiąże go z miejscem w obrazie. Jeśli linia ma szerokość porównywalną z badanym szczegółem, oddzielne, wyrównane obrazy ułatwiają kontrolę.}
+\nline{18}{Odczyt zmiany z 4 do 8 jest bezpośredni. Przy 400 komórkach tekst może przesłonić wzór przestrzenny. Można opisać wybrane komórki, a pełne wartości udostępnić w tabeli.}
+\nline{19}{Warunki spełniają A i D, a szybsza jest A (20 ms). Wykres pokazuje położenie metod względem siebie. Przy ścisłym progu pamięci czytelnik musi dopasować rozmiar koła do legendy. Tabela daje dokładne wartości.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 20–22}
+{\fontsize{9.7}{11.8}\selectfont
+\nline{20}{Do przejścia wystarcza sam ciąg łuków. Do sprawdzenia optymalności potrzebne są alternatywy. Wybrana droga trwa 7 min, pozostałe 8 i 11 min. Przygaszone tło musi być dostatecznie wyraźne, by odczytać jego wagi.}
+\nline{21}{A podaje odległość 0,02 bezpośrednio. Sama odległość nie mówi, po której stronie granicy leży każdy punkt. W B widać $0{,}49<0{,}50<0{,}51$. Wstawka zajmuje miejsce, ale umożliwia sprawdzenie tej zależności na rysunku.}
+\nline{22}{Nowy alarm pojawił się na łączu $CD$. W układzie A widać przy nim zmianę z pustego kółka na pełne. O 9.10 alarmy są na obu łączach węzła $D$. W układzie B widać je na jednym grafie, a w A trzeba porównać drugie kółka przy łączach.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{23}{Czego nie widać w zapisie kolejności?}
+\vfill\widepic{\node[anchor=east] at (-0.27,1.48) {przed};
+\path[line,fill=black!3] (0.000,1.210) -- (0.960,1.210) -- (1.170,1.480) -- (0.960,1.750) -- (0.000,1.750) -- cycle;
+\node[] at (0.55,1.48) {A};
+\path[line,fill=teal!18] (1.380,1.210) -- (2.340,1.210) -- (2.550,1.480) -- (2.340,1.750) -- (1.380,1.750) -- cycle;
+\node[] at (1.93,1.48) {B};
+\path[line,fill=teal!18] (2.760,1.210) -- (3.720,1.210) -- (3.930,1.480) -- (3.720,1.750) -- (2.760,1.750) -- cycle;
+\node[] at (3.3099999999999996,1.48) {C};
+\path[line,fill=teal!18] (4.140,1.210) -- (5.100,1.210) -- (5.310,1.480) -- (5.100,1.750) -- (4.140,1.750) -- cycle;
+\node[] at (4.6899999999999995,1.48) {D};
+\path[line,fill=black!3] (5.520,1.210) -- (6.480,1.210) -- (6.690,1.480) -- (6.480,1.750) -- (5.520,1.750) -- cycle;
+\node[] at (6.069999999999999,1.48) {E};
+\node[anchor=east] at (-0.27,0.35) {po};
+\path[line,fill=black!3] (0.000,0.080) -- (0.960,0.080) -- (1.170,0.350) -- (0.960,0.620) -- (0.000,0.620) -- cycle;
+\node[] at (0.55,0.35) {A};
+\path[line,fill=teal!18] (2.550,0.080) -- (1.590,0.080) -- (1.380,0.350) -- (1.590,0.620) -- (2.550,0.620) -- cycle;
+\node[] at (1.9899999999999998,0.35) {D};
+\path[line,fill=teal!18] (3.930,0.080) -- (2.970,0.080) -- (2.760,0.350) -- (2.970,0.620) -- (3.930,0.620) -- cycle;
+\node[] at (3.3699999999999997,0.35) {C};
+\path[line,fill=teal!18] (5.310,0.080) -- (4.350,0.080) -- (4.140,0.350) -- (4.350,0.620) -- (5.310,0.620) -- cycle;
+\node[] at (4.75,0.35) {B};
+\path[line,fill=black!3] (5.520,0.080) -- (6.480,0.080) -- (6.690,0.350) -- (6.480,0.620) -- (5.520,0.620) -- cycle;
+\node[] at (6.069999999999999,0.35) {E};
+\draw[teal,line width=.65pt] (1.38,1.93)--(1.38,2.06)--(5.31,2.06)--(5.31,1.93);\node[smalltxt] at (3.35,2.32) {strzałki, które zmieniły kierunek};
+}\vfill\ctx{Oba wiersze mają wspólne kolumny. Położenie pokazuje kolejność, a groty wskazują kierunek. W trzeciej kolumnie oba wiersze mają tę samą literę $C$. Przeciwne zwroty grotów pokazują, co się zmieniło.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{24}{Jak pokazać przecięcia czterech zbiorów?}
+\vfill\widepic{
+% A, B and C have equations x=-1.5y, x=0 and x=1.5y; D is y=-1.
+\draw[line] (-1.875,1.25)--(2.22,-1.48);
+\draw[line] (0,1.30)--(0,-1.48);
+\draw[line] (1.875,1.25)--(-2.22,-1.48);
+\draw[blue,line width=1pt] (-3.15,-1)--(3.15,-1);
+\node[above left] at (-1.875,1.25) {$A$};
+\node[above] at (0,1.30) {$B$};
+\node[above right] at (1.875,1.25) {$C$};
+\node[right,text=blue] at (3.15,-1) {$D$};
+\fill[teal] (0,0) circle[radius=2.8pt];
+\foreach \x in {-1.5,0,1.5}
+  \fill[ink] (\x,-1) circle[radius=2.2pt];
+}\vfill\ctx{Zbiorami są cztery proste. W zaznaczonym punkcie ponad prostą $D$ spotykają się $A$, $B$ i $C$. Prosta $D$ przecina każdą z nich w innym punkcie. Od lewej są to przecięcia $D\cap C$, $D\cap B$ i $D\cap A$.}\vspace{3mm}
+\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{25}{Kiedy kończy się trzeci blok?}
+\vfill\widepic{\draw[rulegray,densely dotted] (0.0,0.44) -- (0.0,2.34);
+\node[smalltxt] at (0.0,0.23) {0};
+\draw[rulegray,densely dotted] (0.56,0.44) -- (0.56,2.34);
+\node[smalltxt] at (0.56,0.23) {1};
+\draw[rulegray,densely dotted] (1.12,0.44) -- (1.12,2.34);
+\node[smalltxt] at (1.12,0.23) {2};
+\draw[rulegray,densely dotted] (1.6800000000000002,0.44) -- (1.6800000000000002,2.34);
+\node[smalltxt] at (1.6800000000000002,0.23) {3};
+\draw[rulegray,densely dotted] (2.24,0.44) -- (2.24,2.34);
+\node[smalltxt] at (2.24,0.23) {4};
+\draw[rulegray,densely dotted] (2.8000000000000003,0.44) -- (2.8000000000000003,2.34);
+\node[smalltxt] at (2.8000000000000003,0.23) {5};
+\draw[rulegray,densely dotted] (3.3600000000000003,0.44) -- (3.3600000000000003,2.34);
+\node[smalltxt] at (3.3600000000000003,0.23) {6};
+\draw[rulegray,densely dotted] (3.9200000000000004,0.44) -- (3.9200000000000004,2.34);
+\node[smalltxt] at (3.9200000000000004,0.23) {7};
+\draw[rulegray,densely dotted] (4.48,0.44) -- (4.48,2.34);
+\node[smalltxt] at (4.48,0.23) {8};
+\draw[rulegray,densely dotted] (5.040000000000001,0.44) -- (5.040000000000001,2.34);
+\node[smalltxt] at (5.040000000000001,0.23) {9};
+\draw[rulegray,densely dotted] (5.6000000000000005,0.44) -- (5.6000000000000005,2.34);
+\node[smalltxt] at (5.6000000000000005,0.23) {10};
+\draw[rulegray,densely dotted] (6.16,0.44) -- (6.16,2.34);
+\node[smalltxt] at (6.16,0.23) {11};
+\node[anchor=east] at (-0.18,1.83) {czytnik};
+\node[anchor=east] at (-0.18,0.98) {procesor};
+\path[fill=pale,draw=ink] (0.0,1.48) rectangle (1.12,2.16);
+\node[] at (0.56,1.82) {A};
+\path[fill=blue!18,draw=ink] (1.12,1.48) rectangle (2.24,2.16);
+\node[] at (1.6800000000000002,1.82) {B};
+\path[fill=orange!22,draw=ink] (2.24,1.48) rectangle (3.3600000000000003,2.16);
+\node[] at (2.8000000000000003,1.82) {C};
+\path[fill=pale,draw=ink] (1.12,0.63) rectangle (2.8000000000000003,1.31);
+\node[] at (1.9600000000000002,0.97) {A};
+\path[fill=blue!18,draw=ink] (2.8000000000000003,0.63) rectangle (4.48,1.31);
+\node[] at (3.6400000000000006,0.97) {B};
+\path[fill=orange!22,draw=ink] (4.48,0.63) rectangle (6.16,1.31);
+\node[] at (5.32,0.97) {C};
+\draw[axis] (0,0.46) -- (6.51,0.46);
+\node[smalltxt] at (6.78,0.23) {ms};
+}\vfill\ctx{Procesor zaczyna najwcześniej w chwili 2 i potrzebuje łącznie 9 ms pracy. Ostatni blok może więc skończyć najwcześniej w chwili 11. Harmonogram osiąga tę granicę.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{26}{Moment oznaczenia wierzchołka w BFS}
+\vfill\widepic{\node[v] (ns) at (0,1.1) {$s$};
+\node[v] (na) at (1.8,2.2) {$a$};
+\node[v] (nb) at (1.8,0) {$b$};
+\node[v] (nt) at (3.6,1.1) {$t$};
+\draw[edge] (ns) -- (na);
+\draw[edge] (ns) -- (nb);
+\draw[edge] (na) -- (nt);
+\draw[edge,orange,line width=1.5pt] (nb) -- (nt);
+\node[] at (5.35,1.7) {badamy $b$};
+\node[] at (5.35,1.05) {kolejka: $[t]$};
+\node[] at (5.35,0.4) {$t$ oznaczony};
+}
+\vfill\ctx{$a$ dodał już $t$. W trakcie przetwarzania $b$ kolejka zawiera $t$. Przy badaniu $b\to t$ algorytm widzi oznaczenie i pomija dodanie.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{27}{Czy kolejność przekształceń ma znaczenie?}
+\vfill\widepic{\path[fill=teal] (0.1,1.87) rectangle (0.39,2.16);
+\path[fill=teal] (0.1,2.16) rectangle (0.39,2.45);
+\path[fill=teal] (0.39,1.87) rectangle (0.6799999999999999,2.16);
+\draw[draw=ink,line width=.35pt] (0.1,1.58) -- (0.9699999999999999,1.58);
+\draw[draw=ink,line width=.35pt] (0.1,1.58) -- (0.1,2.45);
+\draw[draw=ink,line width=.35pt] (0.1,1.87) -- (0.9699999999999999,1.87);
+\draw[draw=ink,line width=.35pt] (0.39,1.58) -- (0.39,2.45);
+\draw[draw=ink,line width=.35pt] (0.1,2.16) -- (0.9699999999999999,2.16);
+\draw[draw=ink,line width=.35pt] (0.6799999999999999,1.58) -- (0.6799999999999999,2.45);
+\draw[draw=ink,line width=.35pt] (0.1,2.45) -- (0.9699999999999999,2.45);
+\draw[draw=ink,line width=.35pt] (0.9699999999999999,1.58) -- (0.9699999999999999,2.45);
+\draw[edge] (1.1500000000000001,2.015) -- (3.1,2.015);
+\node[above,smalltxt] at (2.13,2.1950000000000003) {obrót};
+\path[fill=teal] (3.59,1.87) rectangle (3.88,2.16);
+\path[fill=teal] (3.59,2.16) rectangle (3.88,2.45);
+\path[fill=teal] (3.88,2.16) rectangle (4.17,2.45);
+\draw[draw=ink,line width=.35pt] (3.3,1.58) -- (4.17,1.58);
+\draw[draw=ink,line width=.35pt] (3.3,1.58) -- (3.3,2.45);
+\draw[draw=ink,line width=.35pt] (3.3,1.87) -- (4.17,1.87);
+\draw[draw=ink,line width=.35pt] (3.59,1.58) -- (3.59,2.45);
+\draw[draw=ink,line width=.35pt] (3.3,2.16) -- (4.17,2.16);
+\draw[draw=ink,line width=.35pt] (3.88,1.58) -- (3.88,2.45);
+\draw[draw=ink,line width=.35pt] (3.3,2.45) -- (4.17,2.45);
+\draw[draw=ink,line width=.35pt] (4.17,1.58) -- (4.17,2.45);
+\draw[edge] (4.35,2.015) -- (6.3,2.015);
+\node[above,smalltxt] at (5.33,2.1950000000000003) {odbicie};
+\path[fill=teal] (6.79,1.87) rectangle (7.08,2.16);
+\path[fill=teal] (6.79,2.16) rectangle (7.08,2.45);
+\path[fill=teal] (6.5,2.16) rectangle (6.79,2.45);
+\draw[draw=ink,line width=.35pt] (6.5,1.58) -- (7.37,1.58);
+\draw[draw=ink,line width=.35pt] (6.5,1.58) -- (6.5,2.45);
+\draw[draw=ink,line width=.35pt] (6.5,1.87) -- (7.37,1.87);
+\draw[draw=ink,line width=.35pt] (6.79,1.58) -- (6.79,2.45);
+\draw[draw=ink,line width=.35pt] (6.5,2.16) -- (7.37,2.16);
+\draw[draw=ink,line width=.35pt] (7.08,1.58) -- (7.08,2.45);
+\draw[draw=ink,line width=.35pt] (6.5,2.45) -- (7.37,2.45);
+\draw[draw=ink,line width=.35pt] (7.37,1.58) -- (7.37,2.45);
+\path[fill=teal] (0.1,0.31) rectangle (0.39,0.6);
+\path[fill=teal] (0.1,0.6) rectangle (0.39,0.8899999999999999);
+\path[fill=teal] (0.39,0.31) rectangle (0.6799999999999999,0.6);
+\draw[draw=ink,line width=.35pt] (0.1,0.02) -- (0.9699999999999999,0.02);
+\draw[draw=ink,line width=.35pt] (0.1,0.02) -- (0.1,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (0.1,0.31) -- (0.9699999999999999,0.31);
+\draw[draw=ink,line width=.35pt] (0.39,0.02) -- (0.39,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (0.1,0.6) -- (0.9699999999999999,0.6);
+\draw[draw=ink,line width=.35pt] (0.6799999999999999,0.02) -- (0.6799999999999999,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (0.1,0.8899999999999999) -- (0.9699999999999999,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (0.9699999999999999,0.02) -- (0.9699999999999999,0.8899999999999999);
+\draw[edge] (1.1500000000000001,0.45499999999999996) -- (3.1,0.45499999999999996);
+\node[above,smalltxt] at (2.13,0.635) {odbicie};
+\path[fill=teal] (3.59,0.31) rectangle (3.88,0.6);
+\path[fill=teal] (3.88,0.31) rectangle (4.17,0.6);
+\path[fill=teal] (3.88,0.6) rectangle (4.17,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (3.3,0.02) -- (4.17,0.02);
+\draw[draw=ink,line width=.35pt] (3.3,0.02) -- (3.3,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (3.3,0.31) -- (4.17,0.31);
+\draw[draw=ink,line width=.35pt] (3.59,0.02) -- (3.59,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (3.3,0.6) -- (4.17,0.6);
+\draw[draw=ink,line width=.35pt] (3.88,0.02) -- (3.88,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (3.3,0.8899999999999999) -- (4.17,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (4.17,0.02) -- (4.17,0.8899999999999999);
+\draw[edge] (4.35,0.45499999999999996) -- (6.3,0.45499999999999996);
+\node[above,smalltxt] at (5.33,0.635) {obrót};
+\path[fill=teal] (6.79,0.02) rectangle (7.08,0.31);
+\path[fill=teal] (6.79,0.31) rectangle (7.08,0.6);
+\path[fill=teal] (7.08,0.02) rectangle (7.37,0.31);
+\draw[draw=ink,line width=.35pt] (6.5,0.02) -- (7.37,0.02);
+\draw[draw=ink,line width=.35pt] (6.5,0.02) -- (6.5,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (6.5,0.31) -- (7.37,0.31);
+\draw[draw=ink,line width=.35pt] (6.79,0.02) -- (6.79,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (6.5,0.6) -- (7.37,0.6);
+\draw[draw=ink,line width=.35pt] (7.08,0.02) -- (7.08,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (6.5,0.8899999999999999) -- (7.37,0.8899999999999999);
+\draw[draw=ink,line width=.35pt] (7.37,0.02) -- (7.37,0.8899999999999999);
+}\vfill\ctx{Oba wiersze rozpoczynamy od tego samego znaczka. Strzałki nazywają przekształcenia, a jednakowa orientacja ramek pozwala porównać wyniki. Końcowe wzory są różne.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{28}{Automat dla przeplotów liter $a$, $b$, $c$}
+\vfill\widepic{\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q000) at (0.000,0.000) {000};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q001) at (1.250,0.860) {001};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q010) at (0.000,1.900) {010};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q011) at (1.250,2.760) {011};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q100) at (3.450,0.000) {100};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q101) at (4.700,0.860) {101};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont] (q110) at (3.450,1.900) {110};
+\node[v,inner sep=2pt,minimum size=5.8mm,fill=white,font=\sffamily\fontsize{8.8}{9.5}\selectfont,double,double distance=1.1pt] (q111) at (4.700,2.760) {111};
+\draw[edge] (-1.0,0)--(q000);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q001) -- (q101);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q001) -- (q011);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q011) -- (q111);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-},draw=teal,line width=1.1pt] (q101) -- (q111);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q000) -- (q001);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q010) -- (q011);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-},draw=teal,line width=1.1pt] (q100) -- (q101);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q110) -- (q111);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-},draw=teal,line width=1.1pt] (q000) -- (q100);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q000) -- (q010);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q010) -- (q110);
+\draw[edge,-{Stealth[length=4.8pt,width=3.8pt]},preaction={draw=white,line width=3pt,-}] (q100) -- (q110);
+\node[above,fill=white,inner sep=.65pt] at (1.725,0.0) {$a$};
+\node[left,fill=white,inner sep=.65pt] at (0.0,0.95) {$b$};
+\node[above left,fill=white,inner sep=.65pt] at (0.625,0.43) {$c$};
+\node[anchor=west,teal,smalltxt] at (5.58,2.47) {litera};
+\draw[edge] (5.720,1.960) -- (6.200,1.960);
+\node[] at (6.51,2.06) {$a$};
+\draw[edge] (5.720,1.280) -- (5.720,1.700);
+\node[] at (6.51,1.3800000000000001) {$b$};
+\draw[edge] (5.720,0.720) -- (6.220,1.060);
+\node[] at (6.51,0.82) {$c$};
+\node[anchor=west,teal,smalltxt] at (5.55,0.13) {przykład: $acb$};
+}\vfill\ctx{Bity odpowiadają kolejno literom $a,b,c$. Równoległe krawędzie mają tę samą etykietę. Wyróżniono ścieżkę $000\to100\to101\to111$ dla $acb$. Brak przejścia oznacza odrzucenie. W pełnym DFA takie przejścia prowadzą do stanu pułapki z pętlą dla każdej litery.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{29}{Pamięć jest wolna, ale czy w jednym kawałku?}
+\vfill\widepic{\node[smalltxt] at (0.53,2.5) {1};
+\node[smalltxt] at (1.04,2.5) {2};
+\node[smalltxt] at (1.55,2.5) {3};
+\node[smalltxt] at (2.06,2.5) {4};
+\node[smalltxt] at (2.5700000000000003,2.5) {5};
+\node[smalltxt] at (3.08,2.5) {6};
+\node[smalltxt] at (3.59,2.5) {7};
+\node[smalltxt] at (4.1000000000000005,2.5) {8};
+\node[smalltxt] at (4.61,2.5) {9};
+\node[smalltxt] at (5.12,2.5) {10};
+\node[smalltxt] at (5.63,2.5) {11};
+\node[smalltxt] at (6.140000000000001,2.5) {12};
+\node[anchor=east] at (0.17,1.98) {początek};
+\path[fill=white,draw=ink,line width=.4pt] (0.28,1.75) rectangle (0.79,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (0.79,1.75) rectangle (1.3,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (1.3,1.75) rectangle (1.81,2.21);
+\path[fill=ink!60,draw=ink,line width=.4pt] (1.81,1.75) rectangle (2.3200000000000003,2.21);
+\path[fill=ink!60,draw=ink,line width=.4pt] (2.3200000000000003,1.75) rectangle (2.83,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (2.83,1.75) rectangle (3.34,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (3.34,1.75) rectangle (3.8499999999999996,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (3.8500000000000005,1.75) rectangle (4.36,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (4.36,1.75) rectangle (4.87,2.21);
+\path[fill=white,draw=ink,line width=.4pt] (4.87,1.75) rectangle (5.38,2.21);
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.38,1.75) rectangle (5.89,2.21);
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.890000000000001,1.75) rectangle (6.4,2.21);
+\node[anchor=east] at (0.17,1.19) {wybór I};
+\path[fill=pale,draw=ink,line width=.4pt] (0.28,0.96) rectangle (0.79,1.42);
+\node[smalltxt] at (0.535,1.19) {A};
+\path[fill=pale,draw=ink,line width=.4pt] (0.79,0.96) rectangle (1.3,1.42);
+\node[smalltxt] at (1.045,1.19) {A};
+\path[fill=pale,draw=ink,line width=.4pt] (1.3,0.96) rectangle (1.81,1.42);
+\node[smalltxt] at (1.5550000000000002,1.19) {A};
+\path[fill=ink!60,draw=ink,line width=.4pt] (1.81,0.96) rectangle (2.3200000000000003,1.42);
+\path[fill=ink!60,draw=ink,line width=.4pt] (2.3200000000000003,0.96) rectangle (2.83,1.42);
+\path[fill=blue!24,draw=ink,line width=.4pt] (2.83,0.96) rectangle (3.34,1.42);
+\node[smalltxt] at (3.085,1.19) {B};
+\path[fill=blue!24,draw=ink,line width=.4pt] (3.34,0.96) rectangle (3.8499999999999996,1.42);
+\node[smalltxt] at (3.5949999999999998,1.19) {B};
+\path[fill=blue!24,draw=ink,line width=.4pt] (3.8500000000000005,0.96) rectangle (4.36,1.42);
+\node[smalltxt] at (4.105,1.19) {B};
+\path[fill=blue!24,draw=ink,line width=.4pt] (4.36,0.96) rectangle (4.87,1.42);
+\node[smalltxt] at (4.615,1.19) {B};
+\path[fill=blue!24,draw=ink,line width=.4pt] (4.87,0.96) rectangle (5.38,1.42);
+\node[smalltxt] at (5.125,1.19) {B};
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.38,0.96) rectangle (5.89,1.42);
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.890000000000001,0.96) rectangle (6.4,1.42);
+\node[anchor=east] at (0.17,0.4) {wybór II};
+\path[fill=white,draw=ink,line width=.4pt] (0.28,0.17) rectangle (0.79,0.63);
+\path[fill=white,draw=ink,line width=.4pt] (0.79,0.17) rectangle (1.3,0.63);
+\path[fill=white,draw=ink,line width=.4pt] (1.3,0.17) rectangle (1.81,0.63);
+\path[fill=ink!60,draw=ink,line width=.4pt] (1.81,0.17) rectangle (2.3200000000000003,0.63);
+\path[fill=ink!60,draw=ink,line width=.4pt] (2.3200000000000003,0.17) rectangle (2.83,0.63);
+\path[fill=pale,draw=ink,line width=.4pt] (2.83,0.17) rectangle (3.34,0.63);
+\node[smalltxt] at (3.085,0.4) {A};
+\path[fill=pale,draw=ink,line width=.4pt] (3.34,0.17) rectangle (3.8499999999999996,0.63);
+\node[smalltxt] at (3.5949999999999998,0.4) {A};
+\path[fill=pale,draw=ink,line width=.4pt] (3.8500000000000005,0.17) rectangle (4.36,0.63);
+\node[smalltxt] at (4.105,0.4) {A};
+\path[fill=white,draw=ink,line width=.4pt] (4.36,0.17) rectangle (4.87,0.63);
+\path[fill=white,draw=ink,line width=.4pt] (4.87,0.17) rectangle (5.38,0.63);
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.38,0.17) rectangle (5.89,0.63);
+\path[fill=ink!60,draw=ink,line width=.4pt] (5.890000000000001,0.17) rectangle (6.4,0.63);
+\node[smalltxt] at (3.43,-0.11) {szare = zajęte wcześniej, białe = wolne};
+}\vfill\ctx{Po przydziale A w obu przypadkach pozostaje pięć wolnych komórek. Jeśli A zajmie 1–3, blok B zmieści się w 6–10. Jeśli A zajmie 6–8, zostaną odcinki długości 3 i 2.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{30}{Ruch i opóźnienia w jednej sieci}
+\vfill\widepic{\node[v] (s) at (0.480,1.240) {s};
+\node[v] (a) at (2.500,2.120) {a};
+\node[v] (b) at (2.500,0.320) {b};
+\node[v] (t) at (4.560,1.240) {t};
+\draw[edge,draw=blue,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- node[midway,above,sloped,tag] {12} (a);
+\draw[edge,draw=orange,line width=2.6pt,-{Stealth[length=6.5pt,width=6pt]}] (a) -- node[midway,above,sloped,tag] {32} (t);
+\draw[edge,draw=orange,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (s) -- node[midway,below,sloped,tag] {35} (b);
+\draw[edge,draw=blue,line width=0.85pt,-{Stealth[length=6.5pt,width=6pt]}] (b) -- node[midway,below,sloped,tag] {14} (t);}
+\vfill\ctx{Groty pokazują kierunek, szerokość linii rozróżnia przepływy 8 i 3 żądań/s, a pomarańczowy wyróżnia opóźnienie powyżej 30 ms. Etykiety w ms zachowują dokładne wartości również w druku monochromatycznym.}\vspace{3mm}\end{frame}
+\fi\end{document}
