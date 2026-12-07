@@ -62,7 +62,7 @@
 01–07 & Sformułujcie zasadę na podstawie przykładu.\\
 08–15 & Wybierzcie ilustrację do celu autora.\\
 16–22 & Oceńcie, które informacje pokazać razem.\\
-23–30 & Naszkicujcie na tablicy ilustrację do twierdzenia lub przykładu.
+23–29 & Naszkicujcie na tablicy ilustrację do twierdzenia lub przykładu.
 \end{tabular}
 \vfill
 \end{frame}
@@ -204,6 +204,47 @@
 \draw[line] (3.595,0.400) -- (3.705,0.600);
 }\par\vfill
 \ask{Jakie dodatkowe założenie podsuwa rysunek A? Sformułujcie zasadę dobierania przykładu do ogólnego twierdzenia.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{04a}{Twierdzenie Pitagorasa w jednym rysunku}
+\vfill
+\begin{columns}[c,onlytextwidth]
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\normalsize}]
+  \def\legA{2.8}
+  \def\legB{1.5}
+  \pgfmathsetmacro{\side}{\legA+\legB}
+  \pgfmathsetmacro{\tilt}{atan2(\legA,\legB)}
+  \coordinate (bottom) at (\legA,0);
+  \coordinate (rightside) at (\side,\legA);
+  \coordinate (top) at (\legB,\side);
+  \coordinate (leftside) at (0,\legB);
+  \draw[strong,fill=pale] (bottom) -- (rightside) -- (top) -- (leftside) -- cycle;
+  \draw[line] (0,0) -- node[below] {$a$} (bottom) -- node[below] {$b$} (\side,0)
+    -- (\side,\side) -- (0,\side) -- node[left] {$a$} (leftside) -- node[left] {$b$} cycle;
+  \draw[ink!70,{Stealth[length=2.8pt]}-{Stealth[length=2.8pt]}]
+    (0,\side+.26) -- node[above] {$a+b$} (\side,\side+.26);
+  \path (leftside) -- node[midway,sloped,above=3pt] {$c$} (bottom);
+  \node at (\side/2,\side/2) {$c^2$};
+  \node at (\legA/3,\legB/3) {$\tfrac12 ab$};
+  \begin{scope}[shift={(bottom)}]
+    \draw[line] (\tilt:.24) -- ++({\tilt+90}:.24) -- ({\tilt+90}:.24);
+    \draw[thin] (.43,0) arc[start angle=0,end angle=\tilt,radius=.43];
+    \draw[thin] ({\tilt+90}:.55) arc[start angle={\tilt+90},end angle=180,radius=.55];
+    \node at ({\tilt/2}:.68) {$\beta$};
+    \node at ({(\tilt+270)/2}:.83) {$\alpha$};
+  \end{scope}
+\end{tikzpicture}
+\column{.52\textwidth}
+\ctx{W narożnikach kwadratu leżą cztery kopie tego samego trójkąta prostokątnego. Jego kąty ostre spełniają równość $\alpha+\beta=90^\circ$.}
+{\fontsize{17}{21}\selectfont
+\[
+  \begin{aligned}
+    c^2 &= (a+b)^2 - 4\cdot\tfrac12 ab \\[3pt]
+        &= a^2+b^2 .
+  \end{aligned}
+\]}
+\end{columns}
+\vfill\ask{Po czym widać, że środkowa figura jest kwadratem? Wskażcie cztery pola odejmowane we wzorze.}
 \end{frame}
 \begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{05}{Dwie grupy po wydruku w szarości}
 \ctx{Oba wykresy pokazują te same punkty zbioru uczącego i testowego.}
@@ -1227,8 +1268,10 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 \begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{25}{Kiedy kończy się trzeci blok?}
 \vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Odczyt bloku trwa 2 ms. Dopiero potem procesor może zacząć jego przetwarzanie, które trwa 3 ms. Czytnik i procesor obsługują po jednym bloku naraz i mogą pracować równolegle. Wczytane bloki mogą czekać w buforze.\par}\vfill\ask{Narysujcie harmonogram dla trzech bloków A, B i C, który pokaże najwcześniejszą możliwą chwilę zakończenia całej pracy.}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{26}{Moment oznaczenia wierzchołka w BFS}
-\vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Przeszukiwanie wszerz (BFS) startuje w $s$. Łuki to $s\to a$, $s\to b$, $a\to t$, $b\to t$. Podczas przetwarzania $s$ do kolejki FIFO trafia najpierw $a$, potem $b$.\par}\vfill\ask{Narysujcie moment, w którym oznaczenie $t$ już przy dodaniu do kolejki zapobiega ponownemu dodaniu tego wierzchołka.}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{26}{Jedno kliknięcie, dwie opłaty}
+\vfill{\color{teal}\bfseries Z raportu o awarii}\par\vspace{2mm}
+{\fontsize{15}{18}\selectfont Klient raz kliknął „Zapłać”. System płatności obciążył kartę i wysłał potwierdzenie. Potwierdzenie zaginęło w drodze do aplikacji sklepu. Po chwili aplikacja ponowiła żądanie, a system pobrał opłatę drugi raz.\par}
+\vfill\ask{Przygotujcie jeden rysunek dla zespołu obsługi klienta. Dajcie go innej osobie i poproście, żeby na podstawie samego rysunku odpowiedziała klientowi na pytanie „Dlaczego zapłaciłem dwa razy?”}
 \end{frame}
 \begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{27}{Czy kolejność przekształceń ma znaczenie?}
 \vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Obracamy znaczek o $90^\circ$ w prawo wokół środka kwadratu albo odbijamy go względem pionowej osi kwadratu.
@@ -1250,19 +1293,14 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 {\fontsize{15}{18}\selectfont Automat czyta kolejno litery słowa z alfabetu $\{a,b,c\}$. Przyjmuje słowo, jeśli każda z trzech liter wystąpiła dokładnie raz, w dowolnej kolejności. Pozostałe słowa odrzuca.\par}
 \vfill\ask{Narysujcie taki automat. Prześledźcie na rysunku słowa $acb$, $aca$ i $ac$. Które z nich automat przyjmie i dlaczego?}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{29}{Czy 17 kostek domina zakryje planszę?}
-\vfill
-{\fontsize{15}{18}\selectfont Z planszy $6\times6$ wycięto dwa pola narożne, lewe górne i prawe dolne. Zostały 34 pola. Jedna kostka domina zakrywa dwa pola stykające się bokiem.\par}
-\vfill\ask{Czy można ułożyć 17 kostek tak, aby zakryć każde z pozostałych pól dokładnie raz? Uzasadnijcie odpowiedź rysunkiem.}
-\end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{30}{Zadanie końcowe: ruch i opóźnienia}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{29}{Zadanie końcowe: ruch i opóźnienia}
 \vfill{\color{teal}\bfseries Dane do przykładu}\par\vspace{2mm}{\fontsize{15}{18}\selectfont \begin{center}\begin{tabular}{lcc}Droga & Przepływ na obu łukach & Opóźnienia kolejnych łuków\\$s\to a\to t$ & 8 żądań/s & 12 i 32 ms\\$s\to b\to t$ & 3 żądania/s & 35 i 14 ms\end{tabular}\end{center}\par}
 {\fontsize{14.2}{17}\selectfont To zadanie łączy kierunek, zmianę szerokości linii, próg wartości i dokładne etykiety. Wybierzcie kanały kodowania tak, aby żaden z nich nie był jedynym nośnikiem znaczenia.\par}
 \vfill\ask{Narysujcie jedną ilustrację do zdania „Na drodze o większym przepływie dopiero drugi łuk przekracza próg 30 ms”. Dodajcie legendę i sprawdźcie, czy wniosek pozostaje odczytywalny po wydruku w skali szarości.}
 \end{frame}
 \ifklucz
 \begin{frame}[t,plain]\head{Dla prowadzącego}{}{Jak prowadzić dyskusję?}
-\ctx{Przy 30 zadaniach po 3 minuty nie zostaje czas na dłuższe omówienie. Na jedno spotkanie można wybrać 18 zadań, a pozostałe zachować na kolejne zajęcia.}\vspace{3mm}
+\ctx{Przy 32 zadaniach po 3 minuty nie zostaje czas na dłuższe omówienie. Na jedno spotkanie można wybrać 18 zadań, a pozostałe zachować na kolejne zajęcia.}\vspace{3mm}
 \nline{I}{Po odczytaniu przykładu poproś o jedną zasadę własnymi słowami.}
 \nline{II}{Dwie osoby mogą bronić różnych rysunków, wskazując cel autora.}
 \nline{III}{Zapytaj, jakie pytanie staje się łatwiejsze po dodaniu informacji i co widać gorzej.}
@@ -1273,13 +1311,13 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 \begin{columns}[T,onlytextwidth]\column{.50\textwidth}
 \nline{01, 07}{Wykresy danych empirycznych}
 \nline{03}{Wykresy funkcji}
-\nline{04, 29}{Konstrukcje i dowody obrazkowe}
+\nline{04, 04a}{Konstrukcje i dowody obrazkowe}
 \nline{09, 10}{Struktury dyskretne i grafy}
 \nline{24, 27}{Diagramy zbiorów i odwzorowań}
 \column{.49\textwidth}
-\nline{26, 28}{Schematy algorytmów i automaty}
-\nline{16, 30}{Schematy sieci i systemów}
-\nline{12, 25}{Historie i przebiegi obliczeń}
+\nline{28}{Automaty}
+\nline{16, 29}{Schematy sieci i systemów}
+\nline{12, 25, 26}{Przebiegi obliczeń i wymiany komunikatów}
 \nline{06, 18}{Mapy pól i macierzy}
 \nline{17}{Obrazy dokumentujące wynik}
 \nline{05a, 05b}{Dostępność i redundancja kodowania}
@@ -1292,9 +1330,14 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 \nline{03}{W punkcie 1 funkcja nie jest określona, choć jej granica wynosi 2. B pokazuje wyłączenie. Szczegóły zmieniające obiekt matematyczny wymagają czytelnego oznaczenia.}
 }
 \end{frame}
-\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 04–07}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 04–04a}
 {\fontsize{9.7}{11.8}\selectfont
 \nline{04}{A sugeruje prostopadłość środkowej i równość ramion. W B równość połówek wynika ze znaczników. Warto oddzielić to, co założone, od własności przypadkiem widocznych na szkicu.}
+\nline{04a}{Środkową figurę ograniczają cztery przeciwprostokątne długości $c$. Przy każdym jej wierzchołku kąty $\alpha$, $\beta$ i kąt wewnętrzny tworzą razem kąt półpełny. Kąt wewnętrzny ma więc $90^\circ$. Odejmując cztery pola trójkątów od pola dużego kwadratu, otrzymujemy pole środkowego kwadratu.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 05–07}
+{\fontsize{9.7}{11.8}\selectfont
 \nline{05}{Na prawym wykresie zbiór testowy oznaczają puste kwadraty. Ważny podział powinien pozostać czytelny także w warunkach, w których barwy są trudne do odróżnienia.}
 \nline{05a}{Wariant A wymaga rozpoznania zieleni, żółci i czerwieni. Wariant B zachowuje informację dzięki kształtom i etykietom, więc jest odporniejszy na zaburzenia rozpoznawania barw, druk monochromatyczny i różnice kontrastu. Redundancja kanałów nie jest ozdobą: zabezpiecza znaczenie rysunku.}
 \nline{05b}{Nie istnieje jeden sposób widzenia barw przez wszystkie osoby z zaburzeniami rozpoznawania kolorów. W zależności od typu zaburzenia inne pary mogą się zlewać, dlatego bezpieczny rysunek koduje kategorię także kształtem, wzorem, jasnością lub etykietą. Pokazane barwy są schematem do dyskusji, nie diagnozą ani dokładną symulacją.}
@@ -1415,20 +1458,22 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 \draw[axis] (0,0.46) -- (6.51,0.46);
 \node[smalltxt] at (6.78,0.23) {ms};
 }\vfill\ctx{Procesor zaczyna najwcześniej w chwili 2 i potrzebuje łącznie 9 ms pracy. Ostatni blok może więc skończyć najwcześniej w chwili 11. Harmonogram osiąga tę granicę.}\vspace{3mm}\end{frame}
-\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{26}{Moment oznaczenia wierzchołka w BFS}
-\vfill\widepic{\node[v] (ns) at (0,1.1) {$s$};
-\node[v] (na) at (1.8,2.2) {$a$};
-\node[v] (nb) at (1.8,0) {$b$};
-\node[v] (nt) at (3.6,1.1) {$t$};
-\draw[edge] (ns) -- (na);
-\draw[edge] (ns) -- (nb);
-\draw[edge] (na) -- (nt);
-\draw[edge,orange,line width=1.5pt] (nb) -- (nt);
-\node[] at (5.35,1.7) {badamy $b$};
-\node[] at (5.35,1.05) {kolejka: $[t]$};
-\node[] at (5.35,0.4) {$t$ oznaczony};
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{26}{Jedno kliknięcie, dwie opłaty}
+\vfill\widepic{
+\foreach \x/\actor in {0/Klient,3.2/Aplikacja sklepu,7.4/System płatności}{
+  \node[above,font=\bfseries] at (\x,0) {\actor};
+  \draw[rulegray] (\x,0) -- (\x,-3.45);
 }
-\vfill\ctx{$a$ dodał już $t$. W trakcie przetwarzania $b$ kolejka zawiera $t$. Przy badaniu $b\to t$ algorytm widzi oznaczenie i pomija dodanie.}\vspace{3mm}\end{frame}
+\draw[edge] (0,-.55) -- node[above] {„Zapłać”} (3.2,-.55);
+\draw[edge] (3.2,-1.2) -- node[above] {prośba o płatność} (7.4,-1.2);
+\node[right,text=teal,font=\bfseries] at (7.5,-1.2) {1. opłata};
+\draw[edge,dashed] (7.4,-2.05) -- node[above] {potwierdzenie} (5.0,-2.05);
+\node[text=orange] at (4.85,-2.05) {$\boldsymbol{\times}$};
+\node[below] at (4.85,-2.16) {zaginęło};
+\draw[edge] (3.2,-3.15) -- node[above] {ponowna prośba o płatność} (7.4,-3.15);
+\node[right,text=teal,font=\bfseries] at (7.5,-3.15) {2. opłata};
+}
+\vfill\ctx{Poproście odbiorcę, żeby wskazał, dokąd dotarła pierwsza prośba o płatność, a dokąd potwierdzenie. Z którego miejsca na rysunku wyszła druga prośba?}\vspace{3mm}\end{frame}
 \begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{27}{Czy kolejność przekształceń ma znaczenie?}
 \vfill\widepic{\path[fill=teal] (0.1,1.87) rectangle (0.39,2.16);
 \path[fill=teal] (0.1,2.16) rectangle (0.39,2.45);
@@ -1539,30 +1584,7 @@ metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0
 \node[] at (6.51,0.82) {$c$};
 \node[anchor=west,teal,smalltxt] at (5.55,0.13) {przykład: $acb$};
 }\vfill\ctx{Bity odpowiadają literom $a,b,c$. Jedynka oznacza, że litera już wystąpiła. Po $ac$ automat jest w stanie $101$. Jeśli słowo tu się kończy, zostaje odrzucone. Litera $b$ prowadzi do stanu akceptującego $111$, więc $acb$ zostaje przyjęte. Dla kolejnego $a$ brak przejścia, więc $aca$ zostaje odrzucone.}\vspace{3mm}\end{frame}
-\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{29}{Czy 17 kostek domina zakryje planszę?}
-\vfill\widepic{
-  \begin{scope}[scale=.54]
-    \foreach \y/\first/\last in {0/0/4,1/0/5,2/0/5,3/0/5,4/0/5,5/1/5}{
-      \foreach \x in {\first,...,\last}{
-        \ifodd\numexpr\x+\y\relax
-          \fill[ink!65] (\x,\y) rectangle ++(1,1);
-        \fi
-        \draw[gridline] (\x,\y) rectangle ++(1,1);
-      }
-    }
-    \draw[outline,line width=1.8pt] (1.08,3.08) rectangle (2.92,3.92);
-    \draw[outline,line width=1.8pt] (4.08,1.08) rectangle (4.92,2.92);
-  \end{scope}
-  \path[fill=ink!65,draw=ink] (4.1,2.06) rectangle ++(.44,.44);
-  \node[anchor=west] at (4.72,2.28) {16 ciemnych pól};
-  \path[fill=white,draw=ink] (4.1,1.28) rectangle ++(.44,.44);
-  \node[anchor=west] at (4.72,1.50) {18 jasnych pól};
-  \draw[outline,line width=1.8pt] (4.1,.60) rectangle ++(.44,.22);
-  \node[anchor=west] at (4.72,.71) {obrys kostki domina};
-}
-\vfill\ctx{Wycięliśmy dwa ciemne pola. Każda kostka, ułożona poziomo lub pionowo, zakrywa po jednym polu każdego koloru. Na siedemnastą kostkę zabraknie ciemnego pola.}\vspace{3mm}
-\end{frame}
-\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{30}{Ruch i opóźnienia w jednej sieci}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{29}{Ruch i opóźnienia w jednej sieci}
 \vfill\widepic{\node[v] (s) at (0.480,1.240) {s};
 \node[v] (a) at (2.500,2.120) {a};
 \node[v] (b) at (2.500,0.320) {b};

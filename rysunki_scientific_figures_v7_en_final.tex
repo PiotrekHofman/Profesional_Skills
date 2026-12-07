@@ -62,7 +62,7 @@
 01–07 & Formulate a principle from an example.\\
 08–15 & Choose an illustration to suit the author's purpose.\\
 16–22 & Assess which information should be shown together.\\
-23–30 & Sketch a figure for a theorem or example on the board.
+23–29 & Sketch a figure for a theorem or example on the board.
 \end{tabular}
 \vfill
 \end{frame}
@@ -205,6 +205,47 @@
 }\par\vfill
 \ask{What additional assumption does figure A suggest? State a principle for choosing an example to illustrate a general theorem.}
 \end{frame}
+\begin{frame}[t,plain]\head{I\enspace State the principle}{04a}{The Pythagorean theorem in one picture}
+\vfill
+\begin{columns}[c,onlytextwidth]
+\column{.45\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\normalsize}]
+  \def\legA{2.8}
+  \def\legB{1.5}
+  \pgfmathsetmacro{\side}{\legA+\legB}
+  \pgfmathsetmacro{\tilt}{atan2(\legA,\legB)}
+  \coordinate (bottom) at (\legA,0);
+  \coordinate (rightside) at (\side,\legA);
+  \coordinate (top) at (\legB,\side);
+  \coordinate (leftside) at (0,\legB);
+  \draw[strong,fill=pale] (bottom) -- (rightside) -- (top) -- (leftside) -- cycle;
+  \draw[line] (0,0) -- node[below] {$a$} (bottom) -- node[below] {$b$} (\side,0)
+    -- (\side,\side) -- (0,\side) -- node[left] {$a$} (leftside) -- node[left] {$b$} cycle;
+  \draw[ink!70,{Stealth[length=2.8pt]}-{Stealth[length=2.8pt]}]
+    (0,\side+.26) -- node[above] {$a+b$} (\side,\side+.26);
+  \path (leftside) -- node[midway,sloped,above=3pt] {$c$} (bottom);
+  \node at (\side/2,\side/2) {$c^2$};
+  \node at (\legA/3,\legB/3) {$\tfrac12 ab$};
+  \begin{scope}[shift={(bottom)}]
+    \draw[line] (\tilt:.24) -- ++({\tilt+90}:.24) -- ({\tilt+90}:.24);
+    \draw[thin] (.43,0) arc[start angle=0,end angle=\tilt,radius=.43];
+    \draw[thin] ({\tilt+90}:.55) arc[start angle={\tilt+90},end angle=180,radius=.55];
+    \node at ({\tilt/2}:.68) {$\beta$};
+    \node at ({(\tilt+270)/2}:.83) {$\alpha$};
+  \end{scope}
+\end{tikzpicture}
+\column{.52\textwidth}
+\ctx{Four copies of the same right triangle occupy the corners of the square. Its acute angles satisfy $\alpha+\beta=90^\circ$.}
+{\fontsize{17}{21}\selectfont
+\[
+  \begin{aligned}
+    c^2 &= (a+b)^2 - 4\cdot\tfrac12 ab \\[3pt]
+        &= a^2+b^2 .
+  \end{aligned}
+\]}
+\end{columns}
+\vfill\ask{How can you tell that the middle figure is a square? Point to the four areas subtracted in the equation.}
+\end{frame}
 \begin{frame}[t,plain]\head{I\enspace State the principle}{05}{Two groups after grayscale printing}
 \ctx{Both plots show the same training and test data points.}
 \vfill\noindent
@@ -218,10 +259,10 @@
 \fill[black!62] (3.188,1.232) circle (2.1pt);
 \fill[black!62] (1.030,2.240) circle (2.1pt);
 \node[right,smalltxt] at (1.180,2.240) {training};
-\fill[black!62] (1.816,1.350) circle (2.1pt);
-\fill[black!62] (2.914,1.113) circle (2.1pt);
-\fill[black!62] (3.619,1.667) circle (2.1pt);
-\fill[black!62] (3.090,2.240) circle (2.1pt);
+\fill[red!62] (1.816,1.350) circle (2.1pt);
+\fill[red!62] (2.914,1.113) circle (2.1pt);
+\fill[red!62] (3.619,1.667) circle (2.1pt);
+\fill[red!62] (3.090,2.240) circle (2.1pt);
 \node[right,smalltxt] at (3.240,2.240) {test};
 }\hfill%
 \exhibit{.489\linewidth}{6.65cm}{Distinguished by shape as well}{%
@@ -1227,8 +1268,10 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 \begin{frame}[t,plain]\head{IV\enspace Design an illustration}{25}{When does the third block finish?}
 \vfill{\color{teal}\bfseries Example}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Reading a block takes 2 ms. Only then can the processor start processing it, which takes 3 ms. The reader and processor handle one block at a time and can work in parallel. Blocks that have been read may wait in a buffer.\par}\vfill\ask{Draw a schedule for three blocks A, B, and C showing the earliest possible completion time for the whole job.}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Design an illustration}{26}{Moment when a vertex is marked in BFS}
-\vfill{\color{teal}\bfseries Example}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Breadth-first search (BFS) starts at $s$. The arcs are $s\to a$, $s\to b$, $a\to t$, and $b\to t$. While processing $s$, $a$ is added to the FIFO queue first, then $b$.\par}\vfill\ask{Draw the moment when marking $t$ upon enqueueing prevents this vertex from being enqueued again.}
+\begin{frame}[t,plain]\head{IV\enspace Design an illustration}{26}{One click, two charges}
+\vfill{\color{teal}\bfseries From an incident report}\par\vspace{2mm}
+{\fontsize{15}{18}\selectfont A customer clicked “Pay” once. The payment service charged the card and sent a confirmation. The confirmation was lost on its way back to the store app. After a short wait, the app sent the request again and the service charged the card a second time.\par}
+\vfill\ask{Design one figure for the customer support team. Give it to a classmate and ask them to use the figure alone to answer the customer's question, “Why was I charged twice?”}
 \end{frame}
 \begin{frame}[t,plain]\head{IV\enspace Design an illustration}{27}{Does the order of transformations matter?}
 \vfill{\color{teal}\bfseries Example}\par\vspace{2mm}{\fontsize{15}{18}\selectfont We rotate the shape $90^\circ$ clockwise about the center of the square or reflect it across the square's vertical axis.
@@ -1250,12 +1293,7 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 {\fontsize{15}{18}\selectfont An automaton reads a word over the alphabet $\{a,b,c\}$. It accepts a word if each of the three letters occurs exactly once, in any order. It rejects all other words.\par}
 \vfill\ask{Draw such an automaton. Trace the words $acb$, $aca$, and $ac$ in the figure. Which does the automaton accept, and why?}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Design an illustration}{29}{Can 17 dominoes cover the board?}
-\vfill
-{\fontsize{15}{18}\selectfont The top-left and bottom-right corner squares have been removed from a $6\times6$ board, leaving 34 squares. Each domino covers two squares sharing an edge.\par}
-\vfill\ask{Can 17 dominoes be placed so that every remaining square is covered exactly once? Justify the answer with a figure.}
-\end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Design an illustration}{30}{Final task: traffic and delays}
+\begin{frame}[t,plain]\head{IV\enspace Design an illustration}{29}{Final task: traffic and delays}
 \vfill{\color{teal}\bfseries Example data}\par\vspace{2mm}{\fontsize{15}{18}\selectfont \begin{center}\begin{tabular}{lcc}Path & Flow on both arcs & Delays of successive arcs\\$s\to a\to t$ & 8 requests/s & 12 and 32 ms\\$s\to b\to t$ & 3 requests/s & 35 and 14 ms\end{tabular}\end{center}\par}
 {\fontsize{14.2}{17}\selectfont This task combines direction, line width, a threshold, and exact labels. Choose encoding channels so that no single channel is the sole carrier of meaning.\par}
 \vfill\ask{Draw one illustration for the statement “On the higher-flow path, only the second arc exceeds the 30 ms threshold.” Add a legend and check that the conclusion remains readable after grayscale printing.}
@@ -1273,13 +1311,13 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 \begin{columns}[T,onlytextwidth]\column{.50\textwidth}
 \nline{01, 07}{Plots of empirical data}
 \nline{03}{Graphs of functions}
-\nline{04, 29}{Constructions and visual proofs}
+\nline{04, 04a}{Constructions and visual proofs}
 \nline{09, 10}{Discrete structures and graphs}
 \nline{24, 27}{Diagrams of sets and mappings}
 \column{.49\textwidth}
-\nline{26, 28}{Algorithm diagrams and automata}
-\nline{16, 30}{Network and system diagrams}
-\nline{12, 25}{Computation histories and traces}
+\nline{28}{Automata}
+\nline{16, 29}{Network and system diagrams}
+\nline{12, 25, 26}{Computation traces and message exchanges}
 \nline{06, 18}{Field and matrix maps}
 \nline{17}{Images documenting results}
 \nline{05a, 05b}{Accessibility and redundant encoding}
@@ -1292,9 +1330,14 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 \nline{03}{The function is undefined at 1, although its limit is 2. B shows the excluded point. Details that change the mathematical object need clear markings.}
 }
 \end{frame}
-\begin{frame}[t,plain]\head{For the instructor}{}{Discussion of tasks 04–07}
+\begin{frame}[t,plain]\head{For the instructor}{}{Discussion of tasks 04–04a}
 {\fontsize{9.7}{11.8}\selectfont
 \nline{04}{A suggests that the median is perpendicular to the base and the two sides are equal. In B, marks establish equal halves. Distinguish assumptions from incidental features of a sketch.}
+\nline{04a}{Four hypotenuses of length $c$ bound the middle figure. At each vertex its interior angle and the two acute angles $\alpha$ and $\beta$ add to $180^\circ$, so the interior angle is $90^\circ$. Subtracting the four triangle areas from the outer square gives the area of the inner square.}
+}
+\end{frame}
+\begin{frame}[t,plain]\head{For the instructor}{}{Discussion of tasks 05–07}
+{\fontsize{9.7}{11.8}\selectfont
 \nline{05}{Hollow squares mark the test set in the right plot. An important distinction should remain readable even when colors are hard to tell apart.}
 \nline{05a}{A requires distinguishing green, yellow, and red. B preserves information through shapes and labels, making it more robust to color-vision deficiencies, monochrome printing, and contrast differences. Redundant channels safeguard the figure's meaning.}
 \nline{05b}{Color-vision deficiencies do not all affect perception in the same way. Different types can make different color pairs indistinguishable, so also encode categories with shape, pattern, lightness, or labels. The colors shown are schematic discussion aids, not a diagnosis or exact simulation.}
@@ -1415,20 +1458,22 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 \draw[axis] (0,0.46) -- (6.51,0.46);
 \node[smalltxt] at (6.78,0.23) {ms};
 }\vfill\ctx{The processor starts no earlier than time 2 and needs 9 ms of work in total. The last block therefore cannot finish before time 11. This schedule achieves that bound.}\vspace{3mm}\end{frame}
-\begin{frame}[t,plain]\head{Example sketch for discussion}{26}{Moment when a vertex is marked in BFS}
-\vfill\widepic{\node[v] (ns) at (0,1.1) {$s$};
-\node[v] (na) at (1.8,2.2) {$a$};
-\node[v] (nb) at (1.8,0) {$b$};
-\node[v] (nt) at (3.6,1.1) {$t$};
-\draw[edge] (ns) -- (na);
-\draw[edge] (ns) -- (nb);
-\draw[edge] (na) -- (nt);
-\draw[edge,orange,line width=1.5pt] (nb) -- (nt);
-\node[] at (5.35,1.7) {examining $b$};
-\node[] at (5.35,1.05) {queue: $[t]$};
-\node[] at (5.35,0.4) {$t$ marked};
+\begin{frame}[t,plain]\head{Example sketch for discussion}{26}{One click, two charges}
+\vfill\widepic{
+\foreach \x/\actor in {0/Customer,3.2/Store app,7.4/Payment service}{
+  \node[above,font=\bfseries] at (\x,0) {\actor};
+  \draw[rulegray] (\x,0) -- (\x,-3.45);
 }
-\vfill\ctx{Processing $a$ has already enqueued $t$. While processing $b$, the queue contains $t$. When examining $b\to t$, the algorithm sees the mark and does not enqueue it again.}\vspace{3mm}\end{frame}
+\draw[edge] (0,-.55) -- node[above] {“Pay”} (3.2,-.55);
+\draw[edge] (3.2,-1.2) -- node[above] {payment request} (7.4,-1.2);
+\node[right,text=teal,font=\bfseries] at (7.5,-1.2) {1st charge};
+\draw[edge,dashed] (7.4,-2.05) -- node[above] {confirmation} (5.0,-2.05);
+\node[text=orange] at (4.85,-2.05) {$\boldsymbol{\times}$};
+\node[below] at (4.85,-2.16) {lost in transit};
+\draw[edge] (3.2,-3.15) -- node[above] {second payment request} (7.4,-3.15);
+\node[right,text=teal,font=\bfseries] at (7.5,-3.15) {2nd charge};
+}
+\vfill\ctx{Ask a reader to point to where the first payment request arrived and where the confirmation stopped. Where does the second request start?}\vspace{3mm}\end{frame}
 \begin{frame}[t,plain]\head{Example sketch for discussion}{27}{Does the order of transformations matter?}
 \vfill\widepic{\path[fill=teal] (0.1,1.87) rectangle (0.39,2.16);
 \path[fill=teal] (0.1,2.16) rectangle (0.39,2.45);
@@ -1539,30 +1584,7 @@ method B & $7\mathbin{\pm}0.8$ & $6.5\mathbin{\pm}0.5$ & $10\mathbin{\pm}0.7$ & 
 \node[] at (6.51,0.82) {$c$};
 \node[anchor=west,teal,smalltxt] at (5.55,0.13) {example: $acb$};
 }\vfill\ctx{The bits correspond to $a,b,c$. A 1 means the letter has already appeared. After $ac$, the automaton is in state $101$. A word ending here is rejected. Letter $b$ leads to accepting state $111$, so $acb$ is accepted. There is no transition for another $a$, so $aca$ is rejected.}\vspace{3mm}\end{frame}
-\begin{frame}[t,plain]\head{Example sketch for discussion}{29}{Can 17 dominoes cover the board?}
-\vfill\widepic{
-  \begin{scope}[scale=.54]
-    \foreach \y/\first/\last in {0/0/4,1/0/5,2/0/5,3/0/5,4/0/5,5/1/5}{
-      \foreach \x in {\first,...,\last}{
-        \ifodd\numexpr\x+\y\relax
-          \fill[ink!65] (\x,\y) rectangle ++(1,1);
-        \fi
-        \draw[gridline] (\x,\y) rectangle ++(1,1);
-      }
-    }
-    \draw[outline,line width=1.8pt] (1.08,3.08) rectangle (2.92,3.92);
-    \draw[outline,line width=1.8pt] (4.08,1.08) rectangle (4.92,2.92);
-  \end{scope}
-  \path[fill=ink!65,draw=ink] (4.1,2.06) rectangle ++(.44,.44);
-  \node[anchor=west] at (4.72,2.28) {16 dark squares};
-  \path[fill=white,draw=ink] (4.1,1.28) rectangle ++(.44,.44);
-  \node[anchor=west] at (4.72,1.50) {18 light squares};
-  \draw[outline,line width=1.8pt] (4.1,.60) rectangle ++(.44,.22);
-  \node[anchor=west] at (4.72,.71) {domino outline};
-}
-\vfill\ctx{Two dark squares were removed. Every domino, horizontal or vertical, covers one square of each color. There is no dark square left for the seventeenth domino.}\vspace{3mm}
-\end{frame}
-\begin{frame}[t,plain]\head{Example sketch for discussion}{30}{Traffic and delays in one network}
+\begin{frame}[t,plain]\head{Example sketch for discussion}{29}{Traffic and delays in one network}
 \vfill\widepic{\node[v] (s) at (0.480,1.240) {s};
 \node[v] (a) at (2.500,2.120) {a};
 \node[v] (b) at (2.500,0.320) {b};
