@@ -242,6 +242,68 @@
 }\par\vfill
 \ask{Na którym wydruku wciąż potraficie wskazać wszystkie punkty testowe? Jaką zasadę kodowania grup z tego wyprowadzicie?}
 \end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{05a}{Czy kolor jest jedynym kluczem?}
+\ctx{Schemat systemu pokazuje trzy statusy: poprawnie, ostrzeżenie i błąd. Wariant A rozróżnia je wyłącznie kolorem. Wariant B używa także kształtu i krótkiej etykiety.}
+\vfill\noindent
+\exhibit{.489\linewidth}{6.65cm}{Kolor jako jedyny kod}{%
+\node[smalltxt,anchor=west] at (.70,2.25) {status};
+\fill[green!65!black] (1.25,1.65) circle (4pt);
+\fill[orange] (2.55,1.65) circle (4pt);
+\fill[red!70!black] (3.85,1.65) circle (4pt);
+\node[smalltxt] at (1.25,1.18) {poprawnie};
+\node[smalltxt] at (2.55,1.18) {ostrzeżenie};
+\node[smalltxt] at (3.85,1.18) {błąd};
+\node[smalltxt,anchor=west] at (.70,.75) {zielony — żółty — czerwony};
+}\hfill%
+\exhibit{.489\linewidth}{6.65cm}{Kolor i drugi kanał}{%
+\node[smalltxt,anchor=west] at (.70,2.25) {status};
+\node[draw=ink,fill=white,circle,minimum size=8pt,inner sep=0pt] at (1.25,1.65) {\scriptsize $+$};
+\node[draw=ink,fill=white,diamond,minimum size=8pt,inner sep=0pt] at (2.55,1.65) {\scriptsize !};
+\node[draw=ink,fill=white,regular polygon,regular polygon sides=3,minimum size=9pt,inner sep=0pt] at (3.85,1.65) {\scriptsize $\times$};
+\node[smalltxt] at (1.25,1.18) {poprawnie};
+\node[smalltxt] at (2.55,1.18) {ostrzeżenie};
+\node[smalltxt] at (3.85,1.18) {błąd};
+\node[smalltxt,anchor=west] at (.70,.75) {kształt + etykieta + kolor};
+}\par\vfill
+\ask{Który wariant pozostaje czytelny dla osoby z zaburzeniem rozpoznawania barw, po wydruku w szarości i po powiększeniu? Sformułujcie zasadę projektowania kodu, w którym kolor nie jest jedynym nośnikiem znaczenia.}
+\end{frame}
+\begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{05b}{Jak różne osoby mogą widzieć te same kolory?}
+\ctx{Poniżej pokazano schematyczne przykłady tego, jak może zmienić się rozróżnialność barw przy różnych typach zaburzeń widzenia kolorów. Nie są to dokładne symulacje medyczne ani opis każdej osoby.}
+\vfill\noindent
+\widepic{
+\node[smalltxt,anchor=east] at (.55,2.24) {barwa};
+\node[smalltxt] at (1.35,2.24) {zielony};
+\node[smalltxt] at (2.65,2.24) {żółty};
+\node[smalltxt] at (3.95,2.24) {czerwony};
+\node[smalltxt] at (5.25,2.24) {niebieski};
+\node[smalltxt,anchor=east] at (.55,1.84) {typowe};
+\path[fill=green!65!black] (.95,1.68) rectangle (1.75,2.00);
+\path[fill=yellow] (2.25,1.68) rectangle (3.05,2.00);
+\path[fill=red!75!black] (3.55,1.68) rectangle (4.35,2.00);
+\path[fill=blue] (4.85,1.68) rectangle (5.65,2.00);
+\node[smalltxt,anchor=east] at (.55,1.40) {protanopia};
+\path[fill=green!40!black] (.95,1.24) rectangle (1.75,1.56);
+\path[fill=yellow!70!black] (2.25,1.24) rectangle (3.05,1.56);
+\path[fill=black!55] (3.55,1.24) rectangle (4.35,1.56);
+\path[fill=blue] (4.85,1.24) rectangle (5.65,1.56);
+\node[smalltxt,anchor=east] at (.55,.96) {deuteranopia};
+\path[fill=green!55!black] (.95,.80) rectangle (1.75,1.12);
+\path[fill=yellow!65!black] (2.25,.80) rectangle (3.05,1.12);
+\path[fill=orange!55] (3.55,.80) rectangle (4.35,1.12);
+\path[fill=blue] (4.85,.80) rectangle (5.65,1.12);
+\node[smalltxt,anchor=east] at (.55,.52) {tritanopia};
+\path[fill=cyan!55] (.95,.36) rectangle (1.75,.68);
+\path[fill=pink!65] (2.25,.36) rectangle (3.05,.68);
+\path[fill=red!55] (3.55,.36) rectangle (4.35,.68);
+\path[fill=violet!65] (4.85,.36) rectangle (5.65,.68);
+\node[smalltxt,anchor=east] at (.55,.08) {achromatopsja};
+\path[fill=black!55] (.95,-.08) rectangle (1.75,.24);
+\path[fill=black!35] (2.25,-.08) rectangle (3.05,.24);
+\path[fill=black!65] (3.55,-.08) rectangle (4.35,.24);
+\path[fill=black!20] (4.85,-.08) rectangle (5.65,.24);
+}\par\vfill
+\ask{Które pary barw stają się trudne do odróżnienia? Zaprojektujcie dla nich drugi kanał kodowania: kształt, wzór, jasność albo etykietę. Wyjaśnijcie, dlaczego sama legenda „zielony oznacza A, czerwony oznacza B” nie wystarcza.}
+\end{frame}
 \begin{frame}[t,plain]\head{I\enspace Sformułujcie zasadę}{06}{Ten sam odcień na dwóch mapach}
 \ctx{Każda para przedstawia te same cztery komórki przed zmianą i po niej.}
 \vfill\noindent
@@ -1142,17 +1204,25 @@
 }\par\vfill
 \ask{Wskażcie nowy alarm i węzeł z dwoma alarmami o 9.10. Który układ ułatwia każde z tych zadań i dlaczego?}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{23}{Co się zmieni po obrocie paska?}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{23}{Czy wynik ma jedną wartość?}
 \vfill
-{\fontsize{15}{18}\selectfont Pięć strzałek ustawiono w rzędzie od $A$ do $E$. Wszystkie wskazują w prawo. Trzy środkowe ($B$, $C$, $D$) są nadrukowane w równych odstępach na jednym pasku papieru.\par}
-\vspace{2.8mm}
-{\fontsize{15}{18}\selectfont Obracamy pasek płasko na stole o pół obrotu wokół środka strzałki $C$. Strzałki $A$ i $E$ pozostają nieruchome.\par}
-\vfill\ask{Naszkicujcie wszystkie pięć strzałek przed obrotem i po nim. Która z nich pozostała na swoim miejscu, a teraz wskazuje w lewo?}
+{\fontsize{15}{18}\selectfont Dwie metody zmierzono dla czterech rozmiarów danych. Podajemy średni czas oraz przedział niepewności pomiaru:\par}
+\vspace{1.8mm}
+{\fontsize{13.4}{16}\selectfont
+\begin{center}
+\begin{tabular}{c|cccc}
+rozmiar $n$ & 1 & 2 & 4 & 8\\ \hline
+metoda A & $4\mathbin{\pm}0{,}4$ & $6\mathbin{\pm}0{,}5$ & $9\mathbin{\pm}0{,}8$ & $15\mathbin{\pm}1$\\
+metoda B & $7\mathbin{\pm}0{,}8$ & $6{,}5\mathbin{\pm}0{,}5$ & $10\mathbin{\pm}0{,}7$ & $22\mathbin{\pm}2$
+\end{tabular}
+\end{center}\par}
+{\fontsize{14.2}{17}\selectfont Pojedyncza liczba może sugerować dokładność większą, niż uzasadniają dane. Przedział ma pokazać, czego pomiar nie rozstrzyga.\par}
+\vfill\ask{Narysujcie jedną ilustrację, która pokazuje średnie i ich niepewność. W których rozmiarach rysunek wspiera wniosek „A jest szybsza od B”, a w których powinien powstrzymać czytelnika przed takim wnioskiem? Użyjcie co najmniej dwóch sposobów kodowania, aby rysunek działał także w druku czarno-białym.}
 \end{frame}
 \begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{24}{Jak pokazać przecięcia czterech zbiorów?}
 \vfill
-{\fontsize{15}{18}\selectfont Każde dwa spośród zbiorów $A$, $B$, $C$, $D$ mają wspólny punkt. Spośród przecięć trzech zbiorów niepuste jest tylko $A\cap B\cap C$.\par}
-\vfill\ask{Narysujcie przykład. Wyróżnijcie wspólny punkt $A$, $B$ i $C$. Pokażcie, gdzie $D$ spotyka każdy z tych zbiorów z osobna.}
+{\fontsize{15}{18}\selectfont Każde dwa spośród zbiorów $A$, $B$, $C$, $D$ mają wspólny punkt. Spośród przecięć trzech zbiorów niepuste jest tylko $A\cap B\cap C$. Nie zakładamy, że zbiory muszą być kołami ani że muszą być obszarami na płaszczyźnie.\par}
+\vfill\ask{Zaprojektujcie reprezentację, w której da się sprawdzić wszystkie te warunki. Możecie użyć obszarów, krzywych, punktów, grafu lub hipergrafu. Wyróżnijcie punkt wspólny $A$, $B$ i $C$ oraz pokażcie, gdzie $D$ spotyka każdy z tych zbiorów z osobna. Uzasadnijcie wybór reprezentacji.}
 \end{frame}
 \begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{25}{Kiedy kończy się trzeci blok?}
 \vfill{\color{teal}\bfseries Przykład}\par\vspace{2mm}{\fontsize{15}{18}\selectfont Odczyt bloku trwa 2 ms. Dopiero potem procesor może zacząć jego przetwarzanie, które trwa 3 ms. Czytnik i procesor obsługują po jednym bloku naraz i mogą pracować równolegle. Wczytane bloki mogą czekać w buforze.\par}\vfill\ask{Narysujcie harmonogram dla trzech bloków A, B i C, który pokaże najwcześniejszą możliwą chwilę zakończenia całej pracy.}
@@ -1185,8 +1255,10 @@
 {\fontsize{15}{18}\selectfont Z planszy $6\times6$ wycięto dwa pola narożne, lewe górne i prawe dolne. Zostały 34 pola. Jedna kostka domina zakrywa dwa pola stykające się bokiem.\par}
 \vfill\ask{Czy można ułożyć 17 kostek tak, aby zakryć każde z pozostałych pól dokładnie raz? Uzasadnijcie odpowiedź rysunkiem.}
 \end{frame}
-\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{30}{Ruch i opóźnienia w jednej sieci}
-\vfill{\color{teal}\bfseries Dane do przykładu}\par\vspace{2mm}{\fontsize{15}{18}\selectfont \begin{center}\begin{tabular}{lcc}Droga & Przepływ na obu łukach & Opóźnienia kolejnych łuków\\$s\to a\to t$ & 8 żądań/s & 12 i 32 ms\\$s\to b\to t$ & 3 żądania/s & 35 i 14 ms\end{tabular}\end{center}\par}\vfill\ask{Narysujcie jedną ilustrację do zdania „Na drodze o większym przepływie dopiero drugi łuk przekracza próg 30 ms”.}
+\begin{frame}[t,plain]\head{IV\enspace Zaprojektujcie ilustrację}{30}{Zadanie końcowe: ruch i opóźnienia}
+\vfill{\color{teal}\bfseries Dane do przykładu}\par\vspace{2mm}{\fontsize{15}{18}\selectfont \begin{center}\begin{tabular}{lcc}Droga & Przepływ na obu łukach & Opóźnienia kolejnych łuków\\$s\to a\to t$ & 8 żądań/s & 12 i 32 ms\\$s\to b\to t$ & 3 żądania/s & 35 i 14 ms\end{tabular}\end{center}\par}
+{\fontsize{14.2}{17}\selectfont To zadanie łączy kierunek, zmianę szerokości linii, próg wartości i dokładne etykiety. Wybierzcie kanały kodowania tak, aby żaden z nich nie był jedynym nośnikiem znaczenia.\par}
+\vfill\ask{Narysujcie jedną ilustrację do zdania „Na drodze o większym przepływie dopiero drugi łuk przekracza próg 30 ms”. Dodajcie legendę i sprawdźcie, czy wniosek pozostaje odczytywalny po wydruku w skali szarości.}
 \end{frame}
 \ifklucz
 \begin{frame}[t,plain]\head{Dla prowadzącego}{}{Jak prowadzić dyskusję?}
@@ -1210,6 +1282,7 @@
 \nline{12, 25}{Historie i przebiegi obliczeń}
 \nline{06, 18}{Mapy pól i macierzy}
 \nline{17}{Obrazy dokumentujące wynik}
+\nline{05a, 05b}{Dostępność i redundancja kodowania}
 \end{columns}
 \end{frame}
 \begin{frame}[t,plain]\head{Dla prowadzącego}{}{Omówienie zadań 01–03}
@@ -1223,6 +1296,8 @@
 {\fontsize{9.7}{11.8}\selectfont
 \nline{04}{A sugeruje prostopadłość środkowej i równość ramion. W B równość połówek wynika ze znaczników. Warto oddzielić to, co założone, od własności przypadkiem widocznych na szkicu.}
 \nline{05}{Na prawym wykresie zbiór testowy oznaczają puste kwadraty. Ważny podział powinien pozostać czytelny także w warunkach, w których barwy są trudne do odróżnienia.}
+\nline{05a}{Wariant A wymaga rozpoznania zieleni, żółci i czerwieni. Wariant B zachowuje informację dzięki kształtom i etykietom, więc jest odporniejszy na zaburzenia rozpoznawania barw, druk monochromatyczny i różnice kontrastu. Redundancja kanałów nie jest ozdobą: zabezpiecza znaczenie rysunku.}
+\nline{05b}{Nie istnieje jeden sposób widzenia barw przez wszystkie osoby z zaburzeniami rozpoznawania kolorów. W zależności od typu zaburzenia inne pary mogą się zlewać, dlatego bezpieczny rysunek koduje kategorię także kształtem, wzorem, jasnością lub etykietą. Pokazane barwy są schematem do dyskusji, nie diagnozą ani dokładną symulacją.}
 \nline{06}{Wartość wzrosła z 4 do 8. Jeżeli kolor ma pozwalać na porównanie bezpośrednie, tej samej wartości przypisujemy ten sam odcień. Skala lokalna służy innemu celowi.}
 \nline{07}{Średnia obu metod wynosi 10 ms. W metodzie B jedna próba trwała 14 ms. Kiedy wniosek dotyczy przekroczeń, pokazujemy obserwacje, ich rozkład lub bezpośrednio liczbę przekroczeń.}
 }
@@ -1258,33 +1333,30 @@
 \nline{22}{Nowy alarm pojawił się na łączu $CD$. W układzie A widać przy nim zmianę z pustego kółka na pełne. O 9.10 alarmy są na obu łączach węzła $D$. W układzie B widać je na jednym grafie, a w A trzeba porównać drugie kółka przy łączach.}
 }
 \end{frame}
-\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{23}{Co się zmieni po obrocie paska?}
-\vfill\widepic{\node[anchor=east] at (-0.27,1.48) {przed};
-\path[line,fill=black!3] (0.000,1.210) -- (0.960,1.210) -- (1.170,1.480) -- (0.960,1.750) -- (0.000,1.750) -- cycle;
-\node[] at (0.55,1.48) {A};
-\path[line,fill=teal!18] (1.380,1.210) -- (2.340,1.210) -- (2.550,1.480) -- (2.340,1.750) -- (1.380,1.750) -- cycle;
-\node[] at (1.93,1.48) {B};
-\path[line,fill=teal!18] (2.760,1.210) -- (3.720,1.210) -- (3.930,1.480) -- (3.720,1.750) -- (2.760,1.750) -- cycle;
-\node[] at (3.3099999999999996,1.48) {C};
-\path[line,fill=teal!18] (4.140,1.210) -- (5.100,1.210) -- (5.310,1.480) -- (5.100,1.750) -- (4.140,1.750) -- cycle;
-\node[] at (4.6899999999999995,1.48) {D};
-\path[line,fill=black!3] (5.520,1.210) -- (6.480,1.210) -- (6.690,1.480) -- (6.480,1.750) -- (5.520,1.750) -- cycle;
-\node[] at (6.069999999999999,1.48) {E};
-\node[anchor=east] at (-0.27,0.35) {po};
-\path[line,fill=black!3] (0.000,0.080) -- (0.960,0.080) -- (1.170,0.350) -- (0.960,0.620) -- (0.000,0.620) -- cycle;
-\node[] at (0.55,0.35) {A};
-\path[line,fill=teal!18] (2.550,0.080) -- (1.590,0.080) -- (1.380,0.350) -- (1.590,0.620) -- (2.550,0.620) -- cycle;
-\node[] at (1.9899999999999998,0.35) {D};
-\path[line,fill=teal!18] (3.930,0.080) -- (2.970,0.080) -- (2.760,0.350) -- (2.970,0.620) -- (3.930,0.620) -- cycle;
-\node[] at (3.3699999999999997,0.35) {C};
-\path[line,fill=teal!18] (5.310,0.080) -- (4.350,0.080) -- (4.140,0.350) -- (4.350,0.620) -- (5.310,0.620) -- cycle;
-\node[] at (4.75,0.35) {B};
-\path[line,fill=black!3] (5.520,0.080) -- (6.480,0.080) -- (6.690,0.350) -- (6.480,0.620) -- (5.520,0.620) -- cycle;
-\node[] at (6.069999999999999,0.35) {E};
-\draw[teal] (1.29,1.11) rectangle (5.40,1.85);
-\draw[teal] (1.29,-.02) rectangle (5.40,.72);
-\node[smalltxt,above] at (3.35,1.85) {pasek papieru};
-}\vfill\ctx{Po obrocie $B$ i $D$ zamieniły się miejscami. W obu wierszach $C$ zajmuje trzecie miejsce. Jej grot w górnym wierszu wskazuje w prawo, a w dolnym w lewo.}\vspace{3mm}\end{frame}
+\begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{23}{Czy wynik ma jedną wartość?}
+\vfill\widepic{
+\draw[axis] (0.55,0.40) -- (5.55,0.40);
+\draw[axis] (0.55,0.40) -- (0.55,2.25);
+\foreach \x/\lab in {1.0/1,2.4/2,3.8/4,5.2/8}{\draw[gridline] (\x,0.40)--(\x,0.34);\node[below,smalltxt] at (\x,0.30) {$\lab$};}
+\foreach \y/\lab in {0.4/0,0.75/5,1.10/10,1.45/15,1.80/20,2.15/25}{\draw[gridline] (0.49,\y)--(0.55,\y);\node[left,smalltxt] at (0.43,\y) {\lab};}
+\node[anchor=north west,smalltxt] at (0.55,2.38) {czas [ms]};
+\node[anchor=south east,smalltxt] at (5.55,0.18) {$n$};
+\draw[teal,line width=.9pt] (1.0,.68)--(2.4,.82)--(3.8,1.03)--(5.2,1.45);
+\draw[blue,dashed,line width=.9pt] (1.0,.89)--(2.4,.855)--(3.8,1.10)--(5.2,1.94);
+\foreach \x/\lo/\hi/\m in {1.0/.652/.708/.68,2.4/.785/.855/.82,3.8/.974/1.086/1.03,5.2/1.38/1.52/1.45}{
+  \draw[teal,line width=.85pt] (\x,\lo)--(\x,\hi);
+  \draw[teal,line width=.85pt] (\x-.09,\lo)--(\x+.09,\lo) (\x-.09,\hi)--(\x+.09,\hi);
+  \fill[teal] (\x,\m) circle (2.2pt);
+}
+\foreach \x/\lo/\hi/\m in {1.0/.834/.946/.89,2.4/.82/.89/.855,3.8/1.051/1.149/1.10,5.2/1.80/2.08/1.94}{
+  \draw[blue,line width=.85pt] (\x,\lo)--(\x,\hi);
+  \draw[blue,line width=.85pt] (\x-.09,\lo)--(\x+.09,\lo) (\x-.09,\hi)--(\x+.09,\hi);
+  \path[draw=blue,fill=white] (\x-.045,\m-.045) rectangle (\x+.045,\m+.045);
+}
+\fill[teal] (1.00,2.40) circle (2.2pt);\node[anchor=west,smalltxt] at (1.12,2.40) {A: średnia};
+\path[draw=blue,fill=white] (2.34,2.355) rectangle (2.43,2.445);\node[anchor=west,smalltxt] at (2.52,2.40) {B: średnia};
+\draw[ink,line width=.7pt] (3.82,2.40)--(4.18,2.40);\node[anchor=west,smalltxt] at (4.25,2.40) {przedział};
+}\vfill\ctx{Punkty są średnimi, a pionowe odcinki pokazują niepewność. Kształt i rodzaj linii kodują metodę niezależnie od koloru. Dla $n=2$ i $n=4$ przedziały nakładają się, więc rysunek nie powinien sugerować rozstrzygnięcia. Dla $n=1$ i $n=8$ przedziały się nie nakładają; tu różnica jest widoczna w przyjętym modelu niepewności.}\vspace{3mm}\end{frame}
 \begin{frame}[t,plain]\head{Przykładowy szkic do omówienia}{24}{Jak pokazać przecięcia czterech zbiorów?}
 \vfill\widepic{
 % A, B and C have equations x=-1.5y, x=0 and x=1.5y; D is y=-1.
